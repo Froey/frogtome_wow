@@ -59,13 +59,11 @@ end
 
 -- Returns information for dungeons appropriate for the provided level.
 function Dungeon:GetDungeons(level)
-	if not level then
-		level = XP:GetCurrentLevel()
-	end
-	
 	local dungeons = {}
 	for _, dungeon in ipairs(Dungeon:GetAllDungeons()) do
-		if dungeon["MinLevel"] <= level and level <= dungeon["MaxLevel"] then
+		if not level then
+			table.insert(dungeons, dungeon)
+		elseif dungeon["MinLevel"] <= level and level <= dungeon["MaxLevel"] then
 			table.insert(dungeons, dungeon)
 		end
 	end
@@ -77,10 +75,6 @@ end
 function Dungeon:GetDungeonsForFaction(level, faction)
 	if not faction then
 		faction = Character:GetFaction()
-	end
-	
-	if not level then
-		level = XP:GetCurrentLevel()
 	end
 	
 	local dungeons = {}
@@ -225,13 +219,11 @@ function Dungeon:GetDungeonMidQuestsForFaction(dungeon, faction)
 end
 
 function Dungeon:GetIncompleteDungeons(level)
-	if not level then
-		level = XP:GetCurrentLevel()
-	end
-	
 	local dungeons = {}
 	for _, dungeon in ipairs(Dungeon:GetAllDungeons()) do
-		if dungeon["MinLevel"] <= level and level <= dungeon["MaxLevel"] and #Dungeon:GetIncompleteDungeonQuests(dungeon) > 0 then
+		if not level then
+			table.insert(dungeons, dungeon)
+		elseif dungeon["MinLevel"] <= level and level <= dungeon["MaxLevel"] and #Dungeon:GetIncompleteDungeonQuests(dungeon) > 0 then
 			table.insert(dungeons, dungeon)
 		end
 	end
@@ -242,10 +234,6 @@ end
 function Dungeon:GetIncompleteDungeonsForFaction(level, faction)
 	if not faction then
 		faction = Character:GetFaction()
-	end
-	
-	if not level then
-		level = XP:GetCurrentLevel()
 	end
 	
 	local dungeons = {}

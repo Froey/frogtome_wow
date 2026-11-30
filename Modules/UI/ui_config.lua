@@ -203,6 +203,21 @@ UIConfig.CHARACTERS_PAGE_UNLEARNED_PROFESSION_ALPHA = 0.25
 -- Tick Rate
 UIConfig.CHARACTERS_PAGE_TICK_RATE = 2000
 
+---------------------------------------
+-- Individual Configs: Dungeons Page --
+---------------------------------------
+
+-- Scroll Frame
+UIConfig.DUNGEONS_PAGE_SCROLL_FRAME_INSET_LEFT = 0
+UIConfig.DUNGEONS_PAGE_SCROLL_FRAME_INSET_RIGHT = 25
+UIConfig.DUNGEONS_PAGE_SCROLL_FRAME_INSET_TOP = 80
+UIConfig.DUNGEONS_PAGE_SCROLL_FRAME_INSET_BOTTOM = 5
+UIConfig.DUNGEONS_PAGE_SCROLL_FRAME_SCROLLBAR_BUFFER = 25
+
+UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y = -3
+
+UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_FONT_SIZE = 20
+
 --------------------------------------
 -- Individual Configs: Farming Page --
 --------------------------------------

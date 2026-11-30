@@ -405,13 +405,13 @@ function FarmingPage:UpdateCondensedFrameView(changeManifest, rateUpdate)
 	
 	if changeManifest.Everything == true or changeManifest.CharacterXp == true then
 		local averageQuestXpNeeded = Strings:Get("FARMING_PAGE_CONDENSED_AVERAGE_QUEST_LABEL") .. " " .. Strings:Get("FARMING_PAGE_UNKNOWN_AVERAGE")
-		if Session:GetQuestXp() > 0 then
+		if Session:GetQuestXp() > 0 and not (Session:GetAverageQuestXp() == "N/A") then
 			averageQuestXpNeeded = Strings:Get("FARMING_PAGE_CONDENSED_AVERAGE_QUEST_LABEL") .. " " .. AbbreviateNumbers(math.ceil(XP:GetRemainingXp() / Session:GetAverageQuestXp()))
 		end
 		FarmingPage.Page.CondensedFrameView.XpView.AverageQuestXpNeededText:SetText(averageQuestXpNeeded)
 		
 		local averageOtherXpNeeded = Strings:Get("FARMING_PAGE_CONDENSED_AVERAGE_OTHER_LABEL") .. " " .. Strings:Get("FARMING_PAGE_UNKNOWN_AVERAGE")
-		if Session:GetOtherXp() > 0 then
+		if Session:GetOtherXp() > 0 and not (Session:GetAverageOtherXp() == "N/A") then
 			averageOtherXpNeeded = Strings:Get("FARMING_PAGE_CONDENSED_AVERAGE_OTHER_LABEL") .. " " .. AbbreviateNumbers(math.ceil(XP:GetRemainingXp() / Session:GetAverageOtherXp()))
 		end
 		FarmingPage.Page.CondensedFrameView.XpView.AverageOtherXpNeededText:SetText(averageOtherXpNeeded)
@@ -923,11 +923,6 @@ function FarmingPage:Build(parent)
 	end)
 	Session:RegisterListener(function(changeManifest)
 		FarmingPage:UpdateDisplay(false, changeManifest, false)
-	end)
-	
-	Event:SetSessionEventListenerForWidget(page, function(self, event, ...)
-		local arg1, arg2, arg3 = ...
-		State:Update(event, arg1, arg2, arg3)
 	end)
 	
 	local ticker = Event:RegisterTickUpdateListener(250, function()

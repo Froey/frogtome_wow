@@ -402,7 +402,7 @@ end
 
 -- Returns the average XP the current character has accumulated from quests this session.
 function Session:GetAverageQuestXp(decimals)
-	if Session.Session.SessionXpFromQuestsCount == 0 then
+	if Session.Session.SessionXpFromQuestsCount <= 0 then
 		return "N/A"
 	end
 	
@@ -431,7 +431,7 @@ end
 
 -- Returns the average XP the current character has accumulated from non-quests this session.
 function Session:GetAverageOtherXp(decimals)
-	if Session.Session.SessionXpFromElsewhereCount == 0 then
+	if Session.Session.SessionXpFromElsewhereCount <= 0 then
 		return "N/A"
 	end
 	

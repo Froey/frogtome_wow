@@ -5,6 +5,8 @@ end
 Frogtome.UI.MainFrame = {}
 
 local CharactersPage = Frogtome.UI.Pages.Characters
+local DungeonsPage = Frogtome.UI.Pages.Dungeons
+local Event = Frogtome.Root.Event
 local FarmingPage = Frogtome.UI.Pages.Farming
 local HiddenSettings = Frogtome.Settings.HiddenSettings
 local Log = Frogtome.Root.Log
@@ -14,9 +16,11 @@ local QuestingPage = Frogtome.UI.Pages.Questing
 local SessionPage = Frogtome.UI.Pages.Session
 local Settings = Frogtome.Settings.Settings
 local SettingsPage = Frogtome.UI.Pages.SettingsPage
+local State = Frogtome.Features.State
 local Strings = Frogtome.UI.Strings
 local UI = Frogtome.UI.UI
 local UIConfig = Frogtome.UI.UIConfig
+local ZonesPage = Frogtome.UI.Pages.Zones
 
 ----------------------
 -- Page Definitions --
@@ -24,24 +28,30 @@ local UIConfig = Frogtome.UI.UIConfig
 
 MainFrame.PAGE_IMPL_DICT = {
 	["CharactersPage"] = CharactersPage,
+	["DungeonsPage"] = DungeonsPage,
 	["FarmingPage"] = FarmingPage,
 	["NotesPage"] = NotesPage,
 	["QuestingPage"] = QuestingPage,
-	["SettingsPage"] = SettingsPage
+	["SettingsPage"] = SettingsPage,
+	["ZonesPage"] = ZonesPage
 }
 
 MainFrame.PAGE_USE_DICT = {
 	["CharactersPage"] = Settings.IsShowingCharactersPage,
+	["DungeonsPage"] = function() return true end, -- TODO: alter
 	["FarmingPage"] = Settings.IsShowingFarmingPage,
 	["NotesPage"] = Settings.IsShowingNotesPage,
-	["QuestingPage"] = Settings.IsShowingQuestingPage,
-	["SettingsPage"] = function() return true end
+	["QuestingPage"] = function() return false end, -- TODO: Remove
+	["SettingsPage"] = function() return true end,
+	["ZonesPage"] = function() return false end -- TODO: alter
 }
 
 MainFrame.PAGE_DISPLAY_ORDER = {
 	"CharactersPage",
 	"FarmingPage",
-	"QuestingPage",
+	"QuestingPage", -- TODO: remove
+	"ZonesPage",
+	"DungeonsPage",
 	"NotesPage",
 	"SettingsPage"
 }
@@ -291,6 +301,10 @@ function MainFrame:Build()
 	mainFrame:SetScript("OnHide", function()
 		mainFrame:StopMovingOrSizing()
 		MainFrame:OnMainFrameHidden()
+	end)
+	Event:SetSessionEventListenerForWidget(mainFrame, function(self, event, ...)
+		local arg1, arg2, arg3 = ...
+		State:Update(event, arg1, arg2, arg3)
 	end)
 	
 	-- Set title for main frame

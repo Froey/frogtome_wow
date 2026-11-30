@@ -13,34 +13,38 @@ local DungeonData = Frogtome.Data.DungeonData
 -- A dictionary of dungeons, including IDs for quests associated with them.
 DungeonData.Dungeons = {
 	{
-		["Zone"] = "Ironforge",
-		["Name"] = "The Hall of Thanes",
-		["MinLevel"] = 13,
-		["MaxLevel"] = 20,
-		["Quests"] = {
-			96393,
-			96394,
-			96403
-		},
-		["MidQuests"] = {
-			96395,
-			98423
-		}
-	},
-	{
 		["Zone"] = "Orgrimmar",
 		["Name"] = "Ragefire Chasm",
 		["MinLevel"] = 13,
 		["MaxLevel"] = 18,
 		["Quests"] = {
-			5722,
-			5723,
-			5725,
+			-- Horde
 			5728,
-			5761
+			5761,
+			5723,
+			5722,
+			5725
 		},
 		["MidQuests"] = {
+			-- Horde
 			5724
+		}
+	},
+	{
+		["Zone"] = "Ironforge",
+		["Name"] = "The Hall of Thanes",
+		["MinLevel"] = 13,
+		["MaxLevel"] = 20,
+		["Quests"] = {
+			-- Alliance
+			96393,
+			96394,
+			96403
+		},
+		["MidQuests"] = {
+			-- Alliance
+			96395,
+			98423
 		}
 	},
 	{
@@ -49,17 +53,21 @@ DungeonData.Dungeons = {
 		["MinLevel"] = 15,
 		["MaxLevel"] = 22,
 		["Quests"] = {
-			92401,
-			92421,
+			-- Horde
 			92422,
-			95216
+			95216,
+			92401,
+			92421
 		},
 		["MidQuests"] = {
+			-- Alliance
 			92415,
-			95189,
 			95195,
-			95204,
-			95250
+			95250,
+			95189,
+			-- Horde
+			97288,
+			95204
 		}
 	},
 	{
@@ -68,23 +76,27 @@ DungeonData.Dungeons = {
 		["MinLevel"] = 15,
 		["MaxLevel"] = 24,
 		["Quests"] = {
-			914,
+			-- Neutral
+			1491,
 			959,
-			962,
 			1486,
 			1487,
-			1491
+			-- Horde
+			914,
+			962
 		},
 		["MidQuests"] = {
+			-- Neutral
 			6981
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Westfall",
-		["Name"] = "The Deadmines",
+		["Name"] = "Deadmines",
 		["MinLevel"] = 17,
 		["MaxLevel"] = 26,
 		["Quests"] = {
+			-- Alliance
 			166,
 			167,
 			168,
@@ -93,15 +105,17 @@ DungeonData.Dungeons = {
 			92753
 		},
 		["MidQuests"] = {
+			-- Alliance
 			373
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Silverpine Forest",
 		["Name"] = "Shadowfang Keep",
 		["MinLevel"] = 20,
 		["MaxLevel"] = 30,
 		["Quests"] = {
+			-- Horde
 			1013,
 			1014,
 			1098
@@ -109,7 +123,7 @@ DungeonData.Dungeons = {
 		["MidQuests"] = {
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Stormwind City",
 		["IntendedFor"] = "Alliance",
 		["Name"] = "The Stockade",
@@ -126,67 +140,101 @@ DungeonData.Dungeons = {
 		["MidQuests"] = {
 		}
 	},
-	{
-		["Zone"] = "Wetlands",
-		["Name"] = "Excavation Site: Wetlands",
-		["MinLevel"] = 24, -- TODO: Needs Verifying
-		["MaxLevel"] = 29, -- TODO: Needs Verifying
-		["Quests"] = {
-			-- TODO
-		},
-		["MidQuests"] = {
-			-- TODO
-		}
-	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Ashenvale",
 		["Name"] = "Blackfathom Deeps",
-		["MinLevel"] = 24, -- TODO: Needs Verifying
-		["MaxLevel"] = 32, -- TODO: Needs Verifying
+		["MinLevel"] = 24,
+		["MaxLevel"] = 32,
 		["Quests"] = {
 			971,
 			1198,
 			1199,
 			1275,
+			-- Horde
 			6563,
+			6565,
 			6921
 		},
 		["MidQuests"] = {
 			1200,
+			-- Horde
+			6564,
 			6561,
-			6565,
 			6922
 		}
 	},
-	{
+	{ -- VERIFIED: H
+		["Zone"] = "Wetlands",
+		["Name"] = "Excavation Site: Wetlands",
+		["MinLevel"] = 26,
+		["MaxLevel"] = 33,
+		["Quests"] = {
+			95646,
+			95647,
+			95772,
+			98815,
+			-- Alliance
+			-- Horde
+			95682,
+			95697
+		},
+		["MidQuests"] = {
+			95809,
+			95810,
+			-- Alliance
+			-- Horde
+			95664
+		}
+	},
+	{ -- VERIFIED: H
 		["Zone"] = "Alterac Mountains",
 		["Name"] = "City of Dalaran",
-		["MinLevel"] = 28, -- TODO: Needs Verifying
-		["MaxLevel"] = 33, -- TODO: Needs Verifying
+		["MinLevel"] = 28,
+		["MaxLevel"] = 35,
 		["Quests"] = {
-			-- TODO
+			92456,
+			92457,
+			92458,
+			92489,
+			-- Alliance
+			-- Horde
+			96984,
+			96986,
+			96988
 		},
 		["MidQuests"] = {
-			-- TODO
+			-- Horde
+			96987
 		}
 	},
-	{
-		["Zone"] = "Tirisfal Glades",
-		["Name"] = "Scarlet Monastery: Graveyard",
-		["MinLevel"] = 28, -- TODO: Needs Verifying
-		["MaxLevel"] = 38, -- TODO: Needs Verifying
+	{ -- VERIFIED: H
+		["Zone"] = "The Barrens",
+		["Name"] = "Razorfen Kraul",
+		["MinLevel"] = 29,
+		["MaxLevel"] = 38,
 		["Quests"] = {
-			1113
+			-- Neutral
+			1221,
+			-- Alliance
+			1101,
+			-- Horde
+			1102,
+			1109
 		},
 		["MidQuests"] = {
-			1051
+			-- Neutral
+			1144,
+			-- Alliance
+			1142,
+			-- Horde
+			6522
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Dun Morogh",
 		["Name"] = "Gnomeregan",
-		["MinLevel"] = 29, -- TODO: Needs Verifying
-		["MaxLevel"] = 38, -- TODO: Needs Verifying
+		["MinLevel"] = 29,
+		["MaxLevel"] = 38,
 		["Quests"] = {
 			2841,
 			2843,
@@ -202,191 +250,236 @@ DungeonData.Dungeons = {
 			2962
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Tirisfal Glades",
-		["Name"] = "Scarlet Monastery: Library",
-		["MinLevel"] = 29, -- TODO: Needs Verifying
-		["MaxLevel"] = 39, -- TODO: Needs Verifying
+		["Name"] = "Scarlet Graveyard",
+		["MinLevel"] = 30,
+		["MaxLevel"] = 38,
 		["Quests"] = {
+			-- Horde
+			1113
+		},
+		["MidQuests"] = {
+			-- Horde
+			1051
+		}
+	},
+	{ -- VERIFIED: H
+		["Zone"] = "Tirisfal Glades",
+		["Name"] = "Scarlet Library",
+		["MinLevel"] = 33,
+		["MaxLevel"] = 41,
+		["Quests"] = {
+			-- Alliance
+			1053,
+			1050,
+			96800,
+			-- Horde
 			1048,
 			1049,
-			1050,
-			1053,
 			1113,
 			1160
 		},
 		["MidQuests"] = {
 		}
 	},
-	{
-		["Zone"] = "The Barrens",
-		["Name"] = "Razorfen Kraul",
-		["MinLevel"] = 30, -- TODO: Needs Verifying
-		["MaxLevel"] = 40, -- TODO: Needs Verifying
-		["Quests"] = {
-			1101,
-			1102,
-			1109,
-			1221
-		},
-		["MidQuests"] = {
-			1142,
-			1144,
-			6522
-		}
-	},
-	{
-		["Zone"] = "Tirisfal Glades",
-		["Name"] = "Scarlet Monastery: Armory",
-		["MinLevel"] = 32, -- TODO: Needs Verifying
-		["MaxLevel"] = 42, -- TODO: Needs Verifying
-		["Quests"] = {
-			1048,
-			1053,
-			1113
-		},
-		["MidQuests"] = {
-		}
-	},
-	{
-		["Zone"] = "???",
+	{ -- VERIFIED: H
+		["Zone"] = "Stranglethorn Vale",
 		["Name"] = "The Drowned City",
-		["MinLevel"] = 35, -- TODO: Needs Verifying
-		["MaxLevel"] = 40, -- TODO: Needs Verifying
+		["MinLevel"] = 35,
+		["MaxLevel"] = 42,
 		["Quests"] = {
-			-- TODO
+			-- Neutral
+			95789,
+			95791,
+			-- Alliance
+			95787,
+			95788,
+			97130,
+			-- Horde
+			95775,
+			95776,
+			96774
 		},
 		["MidQuests"] = {
-			-- TODO
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Tirisfal Glades",
-		["Name"] = "Scarlet Monastery: Cathedral",
-		["MinLevel"] = 35, -- TODO: Needs Verifying
-		["MaxLevel"] = 45, -- TODO: Needs Verifying
+		["Name"] = "Scarlet Armory",
+		["MinLevel"] = 36,
+		["MaxLevel"] = 44,
 		["Quests"] = {
-			1048,
+			-- Alliance
 			1053,
+			-- Horde
+			1048,
 			1113
 		},
 		["MidQuests"] = {
 		}
 	},
-	{
-		["Zone"] = "Riverglades",
-		["Name"] = "Krol'dok Stronghold",
-		["MinLevel"] = 40, -- TODO: Needs Verifying
-		["MaxLevel"] = 45, -- TODO: Needs Verifying
-		["Quests"] = {
-			-- TODO
-		},
-		["MidQuests"] = {
-			-- TODO
-		}
-	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "The Barrens",
 		["Name"] = "Razorfen Downs",
-		["MinLevel"] = 40, -- TODO: Needs Verifying
-		["MaxLevel"] = 50, -- TODO: Needs Verifying
+		["MinLevel"] = 37,
+		["MaxLevel"] = 46,
 		["Quests"] = {
-			3341,
+			-- Alliance
 			3636,
-			6522,
-			6626
+			96773,
+			-- Horde
+			6521,
+			3341,
+			97196
 		},
 		["MidQuests"] = {
+			-- Neutral
+			6626,
 			3523,
 			3525
 		}
 	},
-	{
+	{ -- VERIFIED: H
+		["Zone"] = "Tirisfal Glades",
+		["Name"] = "Scarlet Cathedral",
+		["MinLevel"] = 38,
+		["MaxLevel"] = 46,
+		["Quests"] = {
+			-- Alliance
+			1053,
+			-- Horde
+			1048,
+			1113
+		},
+		["MidQuests"] = {
+		}
+	},
+	{ -- VERIFIED: H
+		["Zone"] = "Riverglades",
+		["Name"] = "Krol'dok Stronghold",
+		["MinLevel"] = 40,
+		["MaxLevel"] = 47,
+		["Quests"] = {
+			-- Horde
+			94968,
+			94972,
+			94975
+		},
+		["MidQuests"] = {
+			-- Horde
+			94973
+		}
+	},
+	{ -- VERIFIED: H
 		["Zone"] = "Badlands",
 		["Name"] = "Uldaman",
-		["MinLevel"] = 42, -- TODO: Needs Verifying
-		["MaxLevel"] = 52, -- TODO: Needs Verifying
+		["MinLevel"] = 41,
+		["MaxLevel"] = 51,
 		["Quests"] = {
 			17,
 			704,
-			709,
 			721,
 			1139,
 			1360,
 			2200,
+			2398,
+			-- Neutral
+			709,
+			2418,
+			-- Alliance
+			-- Horde
 			2202,
+			2342,
 			2283,
 			2284,
-			2340,
-			2342,
-			2398,
-			2418
+			2339
 		},
 		["MidQuests"] = {
 			722,
 			723,
-			2198,
 			2201,
 			2204,
 			2240,
-			2278
+			-- Neutral
+			2278,
+			-- Alliance
+			2198,
+			-- Horde
+			2318
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Tanaris",
 		["Name"] = "Zul'Farrak",
-		["MinLevel"] = 44, -- TODO: Needs Verifying
-		["MaxLevel"] = 54, -- TODO: Needs Verifying
+		["MinLevel"] = 44,
+		["MaxLevel"] = 54,
 		["Quests"] = {
-			2770,
+			-- Neutral
+			2768,
 			2846,
 			2865,
-			2937,
-			2991,
 			3042,
-			3527
+			2770,
+			3527,
+			-- Alliance
+			2991,
+			-- Horde
+			2936,
+			96775
 		},
 		["MidQuests"] = {
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Desolace",
 		["Name"] = "Maraudon",
-		["MinLevel"] = 45, -- TODO: Needs Verifying
-		["MaxLevel"] = 57, -- TODO: Needs Verifying
+		["MinLevel"] = 46,
+		["MaxLevel"] = 55,
 		["Quests"] = {
-			7028,
-			7029,
-			7041,
-			7064,
-			7065,
+			-- Neutral
 			7067,
+			7028,
+			93404,
+			-- Alliance
+			7041,
+			7070,
+			7065,
+			-- Horde
+			7064,
+			7029,
 			7068,
-			7070
+			96776
 		},
 		["MidQuests"] = {
+			-- Neutral
 			7044,
 			7046,
 			7066
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Dustwallow Marsh",
 		["Name"] = "Alcaz Prison",
-		["MinLevel"] = 48, -- TODO: Needs Verifying
-		["MaxLevel"] = 53, -- TODO: Needs Verifying
+		["MinLevel"] = 48,
+		["MaxLevel"] = 55,
 		["Quests"] = {
-			-- TODO
+			95262,
+			95309,
+			96332,
+			96334,
+			96381,
+			96772
 		},
 		["MidQuests"] = {
-			-- TODO
+			96335
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Swamp of Sorrows",
-		["Name"] = "The Temple of Atal'Hakkar",
-		["MinLevel"] = 50, -- TODO: Needs Verifying
-		["MaxLevel"] = 59, -- TODO: Needs Verifying
+		["Name"] = "Sunken Temple",
+		["MinLevel"] = 50,
+		["MaxLevel"] = 60,
 		["Quests"] = {
 			1445,
 			1446,
@@ -401,136 +494,235 @@ DungeonData.Dungeons = {
 			3373
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Searing Gorge",
 		["Name"] = "Blackrock Depths",
-		["MinLevel"] = 52, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
+		["MinLevel"] = 52,
+		["MaxLevel"] = 60,
 		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			3802,
+			4024,
+			4123,
+			4136,
+			-- Alliance
+			-- Horde
+			3906,
+			3907,
+			3981,
+			4003,
+			7201,
+			4132,
+			4134,
+			4063,
+			4081,
+			4082
 		},
 		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			4201,
+			-- Horde
+			3982,
+			4001
 		}
 	},
-	{
+	{ -- VERIFIED: H
+		["Zone"] = "Feralas",
+		["Name"] = "Dire Maul (East)",
+		["MinLevel"] = 54,
+		["MaxLevel"] = 60,
+		["Quests"] = {
+			-- Neutral
+			5526,
+			7441,
+			-- Alliance
+			7488,
+			-- Horde
+			7489
+		},
+		["MidQuests"] = {
+		}
+	},
+	{ -- VERIFIED: H
 		["Zone"] = "Searing Gorge",
 		["Name"] = "Lower Blackrock Spire",
-		["MinLevel"] = 55, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
+		["MinLevel"] = 55,
+		["MaxLevel"] = 60,
 		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			4729,
+			4862,
+			4866,
+			-- Alliance
+			-- Horde
+			4724,
+			4981,
+			4903
 		},
 		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			4742,
+			4867,
+			4788,
+			-- Alliance
+			-- Horde
+			4982
 		}
 	},
-	{
-		["Zone"] = "???",
+	{ -- VERIFIED: H
+		["Zone"] = "Azshara",
 		["Name"] = "Blackmaw Hold",
-		["MinLevel"] = 55, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
+		["MinLevel"] = 55,
+		["MaxLevel"] = 60,
 		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			92066,
+			92069,
+			96246,
+			92065,
+			-- Alliance
+			97173,
+			92344,
+			-- Horde
+			97198,
+			92343
 		},
 		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			92070
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Feralas",
-		["Name"] = "Dire Maul: East Gate",
-		["MinLevel"] = 58, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
+		["Name"] = "Dire Maul (West)",
+		["MinLevel"] = 56,
+		["MaxLevel"] = 60,
 		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
 		},
 		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			7461
 		}
 	},
-	{
+	{ -- VERIFIED: H
 		["Zone"] = "Feralas",
-		["Name"] = "Dire Maul: West Gate",
-		["MinLevel"] = 58, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
+		["Name"] = "Dire Maul (North)",
+		["MinLevel"] = 56,
+		["MaxLevel"] = 60,
 		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			-- Alliance
+			7482,
+			-- Horde
+			7481
 		},
 		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			5525,
+			5518,
+			5528,
+			7703
 		}
 	},
-	{
-		["Zone"] = "Feralas",
-		["Name"] = "Dire Maul: North Gate",
-		["MinLevel"] = 58, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
+	{ -- VERIFIED: H
+		["Zone"] = "Un'Goro Crater",
+		["Name"] = "The Shaper's Terrace",
+		["MinLevel"] = 58,
+		["MaxLevel"] = 60,
 		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Alliance
+			95924,
+			95925,
+			-- Horde
+			95928,
+			97049,
+			95926
 		},
 		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Alliance
+			95790
 		}
 	},
-	{
+	{ -- VERIFIED: H
+		["Zone"] = "Eastern Plaguelands",
+		["Name"] = "Stratholme (Main Gate)",
+		["MinLevel"] = 58,
+		["MaxLevel"] = 60,
+		["Quests"] = {
+			-- Neutral
+			5122,
+			5214,
+			5251,
+			5282,
+			5848
+		},
+		["MidQuests"] = {
+			5262
+		}
+	},
+	{ -- NEEDS VERIFIED
+		["Zone"] = "Eastern Plaguelands",
+		["Name"] = "Stratholme (Service Gate)",
+		["MinLevel"] = 58,
+		["MaxLevel"] = 60,
+		["Quests"] = {
+			-- Neutral
+			5243,
+			5212,
+			5213,
+			5263,
+			-- Horde
+			6163
+		},
+		["MidQuests"] = {
+			-- Neutral
+			5215
+		}
+	},
+	{ -- NEEDS VERIFIED
 		["Zone"] = "Western Plaguelands",
 		["Name"] = "Scholomance",
-		["MinLevel"] = 58, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
+		["MinLevel"] = 58,
+		["MaxLevel"] = 60,
 		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			5529,
+			5382,
+			5515,
+			5384,
+			4771,
+			5466,
+			-- Alliance
+			5343,
+			-- Horde
+			5341
 		},
 		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			5582
 		}
 	},
-	{
-		["Zone"] = "Eastern Plaguelands",
-		["Name"] = "Stratholme: Living Quarter",
-		["MinLevel"] = 58, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
-		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
-		},
-		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
-		}
-	},
-	{
-		["Zone"] = "Eastern Plaguelands",
-		["Name"] = "Stratholme: Dead Quarter",
-		["MinLevel"] = 58, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
-		["Quests"] = {
-			-- TODO
-		},
-		["MidQuests"] = {
-			-- TODO
-		}
-	},
-	{
-		["Zone"] = "Un'Goro Crater",
-		["Name"] = "Shaper's Terrace",
-		["MinLevel"] = 58, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
-		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
-		},
-		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
-		}
-	},
-	{
+	{ -- NEEDS VERIFIED
 		["Zone"] = "Searing Gorge",
 		["Name"] = "Upper Blackrock Spire",
-		["MinLevel"] = 58, -- TODO: Needs Verifying
-		["MaxLevel"] = 60, -- TODO: Needs Verifying
+		["MinLevel"] = 59,
+		["MaxLevel"] = 60,
 		["Quests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			4735,
+			6821,
+			-- Alliance
+			4764,
+			5102,
+			6502,
+			-- Horde
+			4768,
+			4974,
+			6602
 		},
 		["MidQuests"] = {
-			-- TODO: Do we care about quests for endgame dungeons?
+			-- Neutral
+			7761
 		}
 	}
 }

@@ -8,6 +8,7 @@ end
 Frogtome.UI.Pages.__TEMPLATE__ = {}
 
 local __TEMPLATE__Page = Frogtome.UI.Pages.__TEMPLATE__
+local Log = Frogtome.Root.Log
 
 ----------------------------------
 -- Display Update Functionality --
@@ -32,6 +33,7 @@ function __TEMPLATE__Page:UpdateDisplay(force)
 	
 	if force or __TEMPLATE__Page.Page.ExpandedFrameView:IsVisible() then
 		__TEMPLATE__Page:UpdateExpandedFrameView()
+	end
 	if force or __TEMPLATE__Page.Page.CondensedFrameView:IsVisible() then
 		__TEMPLATE__Page:UpdateCondensedFrameView()
 	end
@@ -42,15 +44,15 @@ end
 ------------------------
 
 function __TEMPLATE__Page:OnExpandedFrameViewShown()
-	-- TODO
+	__TEMPLATE__Page:UpdateDisplay(true)
 end
 
 function __TEMPLATE__Page:OnCondensedFrameViewShown()
-	-- TODO
+	__TEMPLATE__Page:UpdateDisplay(true)
 end
 
 function __TEMPLATE__Page:OnPageShown()
-	-- TODO
+	__TEMPLATE__Page:UpdateDisplay(true)
 end
 
 function __TEMPLATE__Page:OnPageHidden()

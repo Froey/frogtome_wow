@@ -14,6 +14,7 @@ local Quest = Frogtome.Core.Quest
 local QuestData = Frogtome.Data.QuestData
 local QuestLog = Frogtome.Features.QuestLog
 local Settings = Frogtome.Settings.Settings
+local State = Frogtome.Features.State
 local UI = Frogtome.UI.UI
 local UIConfig = Frogtome.UI.UIConfig
 local Utils = Frogtome.Root.Utils
@@ -22,6 +23,33 @@ local XP = Frogtome.Core.XP
 ----------------------------------
 -- Display Update Functionality --
 ----------------------------------
+
+function DungeonsPage:GetDungeonsToDisplay()
+	local dungeons = {}
+	
+	local currentLevel = XP:GetCurrentLevel()
+	for _, dungeon in ipairs(Dungeon.GetDungeonsForFaction()) do
+		local includeDungeon = true
+		
+		if not Settings:IsShowingLowDungeonsInDungeonsPage() and dungeon.MaxLevel < currentLevel then
+			includeDungeon = false
+		end
+		
+		if not Settings:IsShowingHighDungeonsInDungeonsPage() and dungeon.MinLevel > currentLevel then
+			includeDungeon = false
+		end
+		
+		if not Settings:IsShowingCompletedDungeonsInDungeonsPage() and #Dungeon:GetIncompleteDungeonQuestsForFaction(dungeon, nil, true) == 0 then
+			includeDungeon = false
+		end
+		
+		if includeDungeon then
+			table.insert(dungeons, dungeon)
+		end
+	end
+	
+	return dungeons
+end
 
 function DungeonsPage:CreateTerritoryColor(territory)
 	if territory == "Alliance" then
@@ -52,9 +80,9 @@ function DungeonsPage:CreateLevelRangeString(minLevel, maxLevel)
 		end
 		
 		if maxLevel - minLevel >= 5 then
-			if distanceFromMinLevel <= 2 and minLevel > 1 then
+			if distanceFromMinLevel < 2 then
 				return levelRangeString, UIConfig.GLOBAL_DIFFICULTY_HARD_COLOR
-			elseif distanceFromMaxLevel <= 2 and maxLevel < 60 then
+			elseif distanceFromMinLevel > 4 then
 				return levelRangeString, UIConfig.GLOBAL_DIFFICULTY_EASY_COLOR
 			else
 				return levelRangeString, UIConfig.GLOBAL_DIFFICULTY_NORMAL_COLOR
@@ -86,7 +114,7 @@ function DungeonsPage:CreateDungeonPreQuestCompletionString(dungeon)
 		color = UIConfig.GLOBAL_POSITIVE_VALUE_COLOR
 	end
 	
-	if Settings:IsShowingDungeonPreQuestCountInQuestingPage() then
+	if Settings:IsShowingPrequestCountInDungeonsPage() then
 		return tostring(completedPreQuests) .. " / " .. tostring(#preQuests), color
 	else
 		return Utils:PercentageString(completedPreQuests, #preQuests, 0), color
@@ -194,7 +222,7 @@ function DungeonsPage:CreateDungeonQuestsToBringString(dungeon)
 		color = UIConfig.GLOBAL_POSITIVE_VALUE_COLOR
 	end
 	
-	if Settings:IsShowingDungeonQuestToBringCountInQuestingPage() then
+	if Settings:IsShowingQuestToBringCountInDungeonsPage() then
 		return tostring(heldQuests) .. " / " .. tostring(availableQuests), color
 	else
 		return Utils:PercentageString(heldQuests, availableQuests, 0), color
@@ -303,7 +331,7 @@ function DungeonsPage:CreateDungeonQuestCompletionString(dungeon)
 		color = UIConfig.GLOBAL_POSITIVE_VALUE_COLOR
 	end
 	
-	if Settings:IsShowingDungeonQuestCountInQuestingPage() then
+	if Settings:IsShowingQuestCompletionCountInDungeonsPage() then
 		return tostring(completedQuests) .. " / " .. tostring(totalQuests), color
 	else
 		return Utils:PercentageString(completedQuests, totalQuests, 0), color
@@ -485,9 +513,31 @@ function DungeonsPage:UpdateQuestUi(questUi, isPrereq)
 	end
 end
 
-function DungeonsPage:UpdateExpandedFrameView()
+function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
+	local showLowDungeonsSetting = Settings:IsShowingLowDungeonsInDungeonsPage()
+	local showHighDungeonsSetting = Settings:IsShowingHighDungeonsInDungeonsPage()
+	local showCompletedDungeonsSetting = Settings:IsShowingCompletedDungeonsInDungeonsPage()
+	
+	local mismatchedDungeonSettings = false
+	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.ExpandedFrameView.ShowLowDungeonsSetting == showLowDungeonsSetting)
+	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.ExpandedFrameView.ShowHighDungeonsSetting == showHighDungeonsSetting)
+	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.ExpandedFrameView.ShowCompletedDungeonsSetting == showCompletedDungeonsSetting)
+	
+	DungeonsPage.Page.ExpandedFrameView.ShowLowDungeonsSetting = showLowDungeonsSetting
+	DungeonsPage.Page.ExpandedFrameView.ShowHighDungeonsSetting = showHighDungeonsSetting
+	DungeonsPage.Page.ExpandedFrameView.ShowCompletedDungeonsSetting = showCompletedDungeonsSetting
+	
+	if mismatchedDungeonSettings then
+		DungeonsPage.Dungeons = DungeonsPage:GetDungeonsToDisplay()
+	end
+	
 	local selectedDungeon = nil
-	if #DungeonsPage.Dungeons > 0 and DungeonsPage.SelectedDungeonIndex <= #DungeonsPage.Dungeons then
+	if #DungeonsPage.Dungeons > 0 then
+		-- TODO: Find something better
+		if DungeonsPage.SelectedDungeonIndex > #DungeonsPage.Dungeons then
+			DungeonsPage.SelectedDungeonIndex = 1
+		end
+		
 		selectedDungeon = DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex]
 	end
 	
@@ -511,11 +561,29 @@ function DungeonsPage:UpdateExpandedFrameView()
 		UI:ApplyTextWidgetFont(DungeonsPage.Page.ExpandedFrameView.DungeonQuestCompletionLabel, completionColor)
 		
 		local dungeonTableFrame = DungeonsPage.DungeonTableFrames[selectedDungeon.Name]
-		if not dungeonTableFrame then
+		
+		local characterFullyLoaded = State:IsCharacterFullyLoaded()
+		local showCompletedQuestsSetting = Settings:IsShowingCompletedQuestsInDungeonsPage()
+		local showCompletedPreQuestsSetting = Settings:IsShowingCompletedPreQuestsInDungeonsPage()
+		
+		local mismatchedQuestSettings = false
+		if dungeonTableFrame then
+			mismatchedQuestSettings = mismatchedQuestSettings or not (dungeonTableFrame.CharacterFullyLoaded == characterFullyLoaded)
+			mismatchedQuestSettings = mismatchedQuestSettings or not (dungeonTableFrame.ShowCompletedQuestsSetting == showCompletedQuestsSetting)
+			mismatchedQuestSettings = mismatchedQuestSettings or not (dungeonTableFrame.ShowCompletedPreQuestsSetting == showCompletedPreQuestsSetting)
+		end
+		
+		if (not dungeonTableFrame) or mismatchedQuestSettings or forceDungeonUpdate then
+			-- TODO: Garbage collect old dungeon table frames
+			
 			dungeonTableFrame = CreateFrame("Frame", nil, tableScrollFrame)
 			dungeonTableFrame:SetSize(UIConfig.MAIN_FRAME_CONTENT_WIDTH - UIConfig.DUNGEONS_PAGE_SCROLL_FRAME_SCROLLBAR_BUFFER, 200)
 			dungeonTableFrame:SetPoint("TOP", DungeonsPage.Page.ExpandedFrameView.TableScrollFrame, "TOP", 0, 0)
 			DungeonsPage.DungeonTableFrames[selectedDungeon.Name] = dungeonTableFrame
+			
+			dungeonTableFrame.CharacterFullyLoaded = characterFullyLoaded
+			dungeonTableFrame.ShowCompletedQuestsSetting = showCompletedQuestsSetting
+			dungeonTableFrame.ShowCompletedPreQuestsSetting = showCompletedPreQuestsSetting
 			
 			local rowIndex = 1
 			local y = 0
@@ -525,14 +593,21 @@ function DungeonsPage:UpdateExpandedFrameView()
 			local gatedQuests = {}
 			local ungatedQuests = {}
 			for _, questToBring in ipairs(Dungeon:GetDungeonQuestsForFaction(selectedDungeon)) do
-				if #questToBring.PrereqQuests > 0 then
-					table.insert(gatedQuests, questToBring)
-				else
-					table.insert(ungatedQuests, questToBring)
+				if Settings:IsShowingCompletedQuestsInDungeonsPage() or not Quest:HasCompletedQuest(questToBring.ID, true) then
+					if #questToBring.PrereqQuests > 0 then
+						table.insert(gatedQuests, questToBring)
+					else
+						table.insert(ungatedQuests, questToBring)
+					end
 				end
 			end
 			
-			local dungeonQuests = Dungeon:GetDungeonMidQuestsForFaction(selectedDungeon)
+			local dungeonQuests = {}
+			for _, dungeonQuest in ipairs(Dungeon:GetDungeonMidQuestsForFaction(selectedDungeon)) do
+				if Settings:IsShowingCompletedQuestsInDungeonsPage() or not Quest:HasCompletedQuest(dungeonQuest.ID, true) then
+					table.insert(dungeonQuests, dungeonQuest)
+				end
+			end
 			
 			-- Gated Quest Section
 			
@@ -559,19 +634,21 @@ function DungeonsPage:UpdateExpandedFrameView()
 					
 					gatedQuestUi.PrereqQuests = {}
 					for _, prereqQuest in ipairs(DungeonsPage:GetLinearPrereqQuests(gatedQuest, true)) do
-						local prereqQuestUi = {}
-						
-						UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
-						
-						prereqQuestUi.Quest = prereqQuest
-						prereqQuestUi.QuestNameText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Name, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 3, rowIndex)
-						prereqQuestUi.QuestLocationText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Zone, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 4, rowIndex)
-						prereqQuestUi.QuestStatusText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 5, rowIndex)
-						
-						rowIndex = rowIndex + 1
-						y = y - 20
-						
-						gatedQuestUi.PrereqQuests[prereqQuest.ID] = prereqQuestUi
+						if Settings:IsShowingCompletedPreQuestsInDungeonsPage() or not Quest:HasCompletedQuest(prereqQuest.ID, true) then
+							local prereqQuestUi = {}
+							
+							UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
+							
+							prereqQuestUi.Quest = prereqQuest
+							prereqQuestUi.QuestNameText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Name, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 3, rowIndex)
+							prereqQuestUi.QuestLocationText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Zone, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 4, rowIndex)
+							prereqQuestUi.QuestStatusText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 5, rowIndex)
+							
+							rowIndex = rowIndex + 1
+							y = y - 20
+							
+							gatedQuestUi.PrereqQuests[prereqQuest.ID] = prereqQuestUi
+						end
 					end
 					
 					dungeonTableFrame.GatedQuests[gatedQuest.ID] = gatedQuestUi
@@ -638,19 +715,27 @@ function DungeonsPage:UpdateExpandedFrameView()
 					
 					dungeonQuestUi.PrereqQuests = {}
 					for _, prereqQuest in ipairs(DungeonsPage:GetLinearPrereqQuests(dungeonQuest, true)) do
-						local prereqQuestUi = {}
+						if Settings:IsShowingCompletedPreQuestsInDungeonsPage() or not Quest:HasCompletedQuest(prereqQuest.ID, true) then
+							local prereqQuestUi = {}
+							
+							UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
+							
+							prereqQuestUi.Quest = prereqQuest
+							prereqQuestUi.QuestNameText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Name, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 3, rowIndex)
+							prereqQuestUi.QuestLocationText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Zone, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 4, rowIndex)
+							prereqQuestUi.QuestStatusText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 5, rowIndex)
+							
+							rowIndex = rowIndex + 1
+							y = y - 20
+							
+							dungeonQuestUi.PrereqQuests[prereqQuest.ID] = prereqQuestUi
+						end
 						
-						UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
+						if Quest:HasCompletedQuest(prereqQuest.ID, true) then
 						
-						prereqQuestUi.Quest = prereqQuest
-						prereqQuestUi.QuestNameText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Name, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 3, rowIndex)
-						prereqQuestUi.QuestLocationText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Zone, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 4, rowIndex)
-						prereqQuestUi.QuestStatusText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 5, rowIndex)
+						else
 						
-						rowIndex = rowIndex + 1
-						y = y - 20
-						
-						dungeonQuestUi.PrereqQuests[prereqQuest.ID] = prereqQuestUi
+						end
 					end
 					
 					dungeonTableFrame.DungeonQuests[dungeonQuest.ID] = dungeonQuestUi
@@ -689,7 +774,7 @@ function DungeonsPage:UpdateExpandedFrameView()
 	DungeonsPage.Page.ExpandedFrameView.NextDungeonButton:SetEnabled(DungeonsPage.SelectedDungeonIndex < #DungeonsPage.Dungeons and #DungeonsPage.Dungeons > 0)
 end
 
-function DungeonsPage:UpdateCondensedFrameView()
+function DungeonsPage:UpdateCondensedFrameView(forceDungeonUpdate)
 	-- TODO
 end
 
@@ -699,10 +784,10 @@ function DungeonsPage:UpdateDisplay(force)
 	end
 	
 	if force or DungeonsPage.Page.ExpandedFrameView:IsVisible() then
-		DungeonsPage:UpdateExpandedFrameView()
+		DungeonsPage:UpdateExpandedFrameView(force)
 	end
 	if force or DungeonsPage.Page.CondensedFrameView:IsVisible() then
-		DungeonsPage:UpdateCondensedFrameView()
+		DungeonsPage:UpdateCondensedFrameView(force)
 	end
 end
 
@@ -791,7 +876,7 @@ function DungeonsPage:BuildExpandedFrameView(page)
 	UI:SetTableColumnParameters(questTableParameters, 1, 5, "TOPLEFT", 16)
 	UI:SetTableColumnParameters(questTableParameters, 2, 15, "TOPLEFT", 13)
 	UI:SetTableColumnParameters(questTableParameters, 3, 35, "TOPLEFT", 13)
-	UI:SetTableColumnParameters(questTableParameters, 4, 375, "TOP", 10)
+	UI:SetTableColumnParameters(questTableParameters, 4, 410, "TOP", 10)
 	UI:SetTableColumnParameters(questTableParameters, 5, 500, "TOP", 10)
 	view.QuestTableParameters = questTableParameters
 	
@@ -815,9 +900,9 @@ function DungeonsPage:Build(parent)
 	local page = UI:CreatePage(parent, "Session")
 	DungeonsPage.Page = page
 	
-	DungeonsPage.Dungeons = Dungeon.GetDungeonsForFaction()
+	DungeonsPage.Dungeons = DungeonsPage:GetDungeonsToDisplay()
 	DungeonsPage.DungeonTableFrames = {}
-	DungeonsPage.SelectedDungeonIndex = 4
+	DungeonsPage.SelectedDungeonIndex = 1
 	
 	local expandedView = DungeonsPage:BuildExpandedFrameView(page)
 	page.ExpandedFrameView = expandedView
@@ -828,6 +913,7 @@ function DungeonsPage:Build(parent)
 	-- Event Listeners
 	
 	QuestLog:RegisterListener(function(changeManifest)
+		DungeonsPage.Dungeons = DungeonsPage:GetDungeonsToDisplay()
 		DungeonsPage:UpdateDisplay(false)
 	end)
 	

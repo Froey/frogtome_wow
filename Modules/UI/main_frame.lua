@@ -12,7 +12,6 @@ local HiddenSettings = Frogtome.Settings.HiddenSettings
 local Log = Frogtome.Root.Log
 local MainFrame = Frogtome.UI.MainFrame
 local NotesPage = Frogtome.UI.Pages.Notes
-local QuestingPage = Frogtome.UI.Pages.Questing
 local SessionPage = Frogtome.UI.Pages.Session
 local Settings = Frogtome.Settings.Settings
 local SettingsPage = Frogtome.UI.Pages.SettingsPage
@@ -31,25 +30,22 @@ MainFrame.PAGE_IMPL_DICT = {
 	["DungeonsPage"] = DungeonsPage,
 	["FarmingPage"] = FarmingPage,
 	["NotesPage"] = NotesPage,
-	["QuestingPage"] = QuestingPage,
 	["SettingsPage"] = SettingsPage,
 	["ZonesPage"] = ZonesPage
 }
 
 MainFrame.PAGE_USE_DICT = {
 	["CharactersPage"] = Settings.IsShowingCharactersPage,
-	["DungeonsPage"] = function() return true end, -- TODO: alter
+	["DungeonsPage"] = Settings.IsShowingDungeonsPage,
 	["FarmingPage"] = Settings.IsShowingFarmingPage,
 	["NotesPage"] = Settings.IsShowingNotesPage,
-	["QuestingPage"] = function() return false end, -- TODO: Remove
 	["SettingsPage"] = function() return true end,
-	["ZonesPage"] = function() return false end -- TODO: alter
+	["ZonesPage"] = Settings.IsShowingZonesPage
 }
 
 MainFrame.PAGE_DISPLAY_ORDER = {
 	"CharactersPage",
 	"FarmingPage",
-	"QuestingPage", -- TODO: remove
 	"ZonesPage",
 	"DungeonsPage",
 	"NotesPage",
@@ -148,12 +144,28 @@ end
 ----------------------------------------
 
 function MainFrame:CreatePageSelectionButton(parent, pageId, pageNameText, buttonIndex, buttonCount)
-	local allButtonsWidth = UIConfig.MAIN_FRAME_CONTENT_WIDTH - ((buttonCount - 1) * UIConfig.MAIN_FRAME_SELECTION_BUTTON_BUFFER)
-	local buttonWidth = allButtonsWidth / buttonCount
+	-- Force certain default values, in the event the Settings Page is the only included page, to force the Settings Page button right
+	buttonCount = math.max(buttonCount, 2)
+	if buttonCount == 2 and pageId == "SettingsPage" then
+		buttonIndex = 2
+	end
+	
+	local totalButtonWidth = UIConfig.MAIN_FRAME_CONTENT_WIDTH - ((buttonCount - 1) * UIConfig.MAIN_FRAME_SELECTION_BUTTON_BUFFER)
+	
+	local settingsPageButtonWidth = UIConfig.MAIN_FRAME_SELECTION_BUTTON_HEIGHT
+	local otherPageButtonWidths = (totalButtonWidth - settingsPageButtonWidth) / (buttonCount - 1)
 	
 	local centerIndex = (buttonCount / 2) + 0.5
 	local indexOffset = buttonIndex - centerIndex
-	local widthOffset = (buttonWidth + UIConfig.MAIN_FRAME_SELECTION_BUTTON_BUFFER) * indexOffset
+	local widthOffset = ((otherPageButtonWidths + UIConfig.MAIN_FRAME_SELECTION_BUTTON_BUFFER) * indexOffset)
+	
+	local buttonWidth = otherPageButtonWidths
+	if pageId == "SettingsPage" then
+		buttonWidth = settingsPageButtonWidth
+	else
+		-- Adjust the width offset to shunt all other buttons toward the Settings Page button
+		widthOffset = widthOffset + ((otherPageButtonWidths / 2) - (settingsPageButtonWidth / 2))
+	end
 	
 	local pageSelectionButton = UI:CreateButton(parent, pageNameText, buttonWidth, UIConfig.MAIN_FRAME_SELECTION_BUTTON_HEIGHT, "CENTER", "CENTER", widthOffset, 0, function()
 		MainFrame:OnPageSelectionButtonClicked(pageId)

@@ -7,6 +7,8 @@ if not Frogtome.UI.Pages then
 end
 Frogtome.UI.Pages.Zones = {}
 
+local Log = Frogtome.Root.Log
+local UI = Frogtome.UI.UI
 local ZonesPage = Frogtome.UI.Pages.Zones
 
 ----------------------------------

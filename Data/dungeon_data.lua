@@ -464,15 +464,22 @@ DungeonData.Dungeons = {
 		["MinLevel"] = 48,
 		["MaxLevel"] = 55,
 		["Quests"] = {
+			-- Alliance
+			96772,
+			96381,
 			95262,
+			-- Horde
 			95309,
 			96332,
-			96334,
-			96381,
-			96772
+			96334
 		},
 		["MidQuests"] = {
-			96335
+			-- Horde
+			96335,
+			96337,
+			95454,
+			96369,
+			95483
 		}
 	},
 	{ -- VERIFIED: H
@@ -481,16 +488,20 @@ DungeonData.Dungeons = {
 		["MinLevel"] = 50,
 		["MaxLevel"] = 60,
 		["Quests"] = {
-			1445,
+			-- Neutral
 			1446,
-			1475,
 			3446,
 			3447,
 			3528,
+			-- Alliance
+			1475,
 			4143,
+			-- Horde
+			1445,
 			4146
 		},
 		["MidQuests"] = {
+			-- Neutral
 			3373
 		}
 	},
@@ -516,7 +527,8 @@ DungeonData.Dungeons = {
 			4134,
 			4063,
 			4081,
-			4082
+			4082,
+			97197
 		},
 		["MidQuests"] = {
 			-- Neutral

@@ -143,6 +143,60 @@ Settings.CharSettingFlags[Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT] = false
 Settings.ReloadFlags[Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT] = false
 Settings.Defaults[Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT] = true
 
+-- Interface Settings - Zones Page
+
+Settings.SHOW_ZONES_PAGE = "ShowZonesPage"
+Settings.CharSettingFlags[Settings.SHOW_ZONES_PAGE] = true
+Settings.ReloadFlags[Settings.SHOW_ZONES_PAGE] = true
+Settings.Defaults[Settings.SHOW_ZONES_PAGE] = true
+
+-- Interface Settings - Dungeons Page
+
+Settings.SHOW_DUNGEONS_PAGE = "ShowDungeonsPage"
+Settings.CharSettingFlags[Settings.SHOW_DUNGEONS_PAGE] = true
+Settings.ReloadFlags[Settings.SHOW_DUNGEONS_PAGE] = true
+Settings.Defaults[Settings.SHOW_DUNGEONS_PAGE] = true
+
+Settings.DUNGEONS_PAGE_SHOW_LOW_DUNGEONS = "DungeonsPageShowLowDungeons"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_LOW_DUNGEONS] = true
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_LOW_DUNGEONS] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_LOW_DUNGEONS] = false
+
+Settings.DUNGEONS_PAGE_SHOW_HIGH_DUNGEONS = "DungeonsPageShowHighDungeons"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_HIGH_DUNGEONS] = true
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_HIGH_DUNGEONS] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_HIGH_DUNGEONS] = true
+
+Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS = "DungeonsPageShowCompletedDungeons"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS] = true
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS] = true
+
+Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT = "DungeonsPageShowPreQuestCount"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT] = false
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT] = false
+
+Settings.DUNGEONS_PAGE_SHOW_QUEST_TO_BRING_COUNT = "DungeonsPageShowQuestToBringCount"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_QUEST_TO_BRING_COUNT] = false
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_QUEST_TO_BRING_COUNT] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_QUEST_TO_BRING_COUNT] = true
+
+Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT = "DungeonsPageShowQuestCompletionCount"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT] = false
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT] = true
+
+Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS = "DungeonsPageShowCompletedQuests"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS] = true
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS] = false
+
+Settings.DUNGEONS_PAGE_SHOW_COMPLETED_PRE_QUESTS = "DungeonsPageShowCompletedPreQuests"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_PRE_QUESTS] = true
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_PRE_QUESTS] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_PRE_QUESTS] = false
+
 -- Interface Settings - Notes Page
 
 Settings.SHOW_NOTES_PAGE = "ShowNotesPage"
@@ -444,62 +498,88 @@ function Settings:SetShowingDataForTrackedQuestOnlyInFarmingPage(value, listener
 	Settings:Set(Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY, value, listener)
 end
 
--- Questing Page
+-- Zones Page
 
-function Settings:IsShowingQuestingPage()
-	return Settings:Get(Settings.SHOW_QUESTING_PAGE)
+function Settings:IsShowingZonesPage()
+	return Settings:Get(Settings.SHOW_ZONES_PAGE)
 end
 
-function Settings:SetShowingQuestingPage(value, listener)
-	Settings:Set(Settings.SHOW_QUESTING_PAGE, value, listener)
+function Settings:SetShowingZonesPage(value, listener)
+	Settings:Set(Settings.SHOW_ZONES_PAGE, value, listener)
 end
 
-function Settings:IsHidingCompletedZonesInQuestingPage()
-	return Settings:Get(Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES)
+-- Dungeons Page
+
+function Settings:IsShowingDungeonsPage()
+	return Settings:Get(Settings.SHOW_DUNGEONS_PAGE)
 end
 
-function Settings:SetHidingCompletedZonesInQuestingPage(value, listener)
-	Settings:Set(Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES, value, listener)
+function Settings:SetShowingDungeonsPage(value, listener)
+	Settings:Set(Settings.SHOW_DUNGEONS_PAGE, value, listener)
 end
 
-function Settings:IsShowingZoneQuestCountInQuestingPage()
-	return Settings:Get(Settings.QUESTING_PAGE_ZONE_QUEST_COUNT)
+function Settings:IsShowingLowDungeonsInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_LOW_DUNGEONS)
 end
 
-function Settings:SetShowingZoneQuestCountInQuestingPage(value, listener)
-	Settings:Set(Settings.QUESTING_PAGE_ZONE_QUEST_COUNT, value, listener)
+function Settings:SetShowingLowDungeonsInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_LOW_DUNGEONS, value, listener)
 end
 
-function Settings:IsHidingCompletedDungeonsInQuestingPage()
-	return Settings:Get(Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS)
+function Settings:IsShowingHighDungeonsInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_HIGH_DUNGEONS)
 end
 
-function Settings:SetHidingCompletedDungeonsInQuestingPage(value, listener)
-	Settings:Set(Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS, value, listener)
+function Settings:SetShowingHighDungeonsInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_HIGH_DUNGEONS, value, listener)
 end
 
-function Settings:IsShowingDungeonPreQuestCountInQuestingPage()
-	return Settings:Get(Settings.QUESTING_PAGE_DUNGEON_PRE_QUEST_COUNT)
+function Settings:IsShowingCompletedDungeonsInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS)
 end
 
-function Settings:SetShowingDungeonPreQuestCountInQuestingPage(value, listener)
-	Settings:Set(Settings.QUESTING_PAGE_DUNGEON_PRE_QUEST_COUNT, value, listener)
+function Settings:SetShowingCompletedDungeonsInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS, value, listener)
 end
 
-function Settings:IsShowingDungeonQuestToBringCountInQuestingPage()
-	return Settings:Get(Settings.QUESTING_PAGE_DUNGEON_QUEST_TO_BRING_COUNT)
+function Settings:IsShowingPrequestCountInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT)
 end
 
-function Settings:SetShowingDungeonQuestToBringCountInQuestingPage(value, listener)
-	Settings:Set(Settings.QUESTING_PAGE_DUNGEON_QUEST_TO_BRING_COUNT, value, listener)
+function Settings:SetShowingPrequestCountInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT, value, listener)
 end
 
-function Settings:IsShowingDungeonQuestCountInQuestingPage()
-	return Settings:Get(Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT)
+function Settings:IsShowingQuestToBringCountInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_QUEST_TO_BRING_COUNT)
 end
 
-function Settings:SetShowingDungeonQuestCountInQuestingPage(value, listener)
-	Settings:Set(Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT, value, listener)
+function Settings:SetShowingQuestToBringCountInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_QUEST_TO_BRING_COUNT, value, listener)
+end
+
+function Settings:IsShowingQuestCompletionCountInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT)
+end
+
+function Settings:SetShowingQuestCompletionCountInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT, value, listener)
+end
+
+function Settings:IsShowingCompletedQuestsInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS)
+end
+
+function Settings:SetShowingCompletedQuestsInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS, value, listener)
+end
+
+function Settings:IsShowingCompletedPreQuestsInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_PRE_QUESTS)
+end
+
+function Settings:SetShowingCompletedPreQuestsInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_PRE_QUESTS, value, listener)
 end
 
 -- Notes Page
@@ -572,102 +652,8 @@ function Settings:OnUniversalSettingChange()
 	end
 end
 
--- General Settings
-
-function Settings:SetLanguageListener(listener)
-	Settings:SetListener(Settings.LANGUAGE, listener)
-end
-
-function Settings:SetShowWelcomeMessageListener(listener)
-	Settings:SetListener(Settings.SHOW_WELCOME_MESSAGE, listener)
-end
-
-function Settings:SetShowFunFactsListener(listener)
-	Settings:SetListener(Settings.SHOW_FUN_FACTS, listener)
-end
-
--- Character-Specific
-
-function Settings:SetCharSpecificSettingsListener(listener)
-	Settings:SetListener(Settings.CHAR_SPECIFIC_SETTINGS, listener)
-end
-
 -- Interface Settings
 
 function Settings:SetShowCondensedViewListener(listener)
 	Settings:SetListener(Settings.SHOW_CONDENSED_VIEW, listener)
-end
-
--- Characters Page
-
-function Settings:SetShowCharacterPageListener(listener)
-	Settings:SetListener(Settings.SHOW_CHARACTERS_PAGE, listener)
-end
-
-function Settings:SetShowRealmCharactersOnlyInCharactersPageListener(listener)
-	Settings:SetListener(Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY, listener)
-end
-
-function Settings:SetShowFactionColorsByAllegianceInCharactersPageListener(listener)
-	Settings:SetListener(Settings.CHARACTERS_PAGE_SHOW_FACTION_COLORS_BY_ALLEGIANCE, listener)
-end
-
--- Farming Page
-
-function Settings:SetShowFarmingPageListener(listener)
-	Settings:SetListener(Settings.SHOW_FARMING_PAGE, listener)
-end
-
-function Settings:SetRateMetricIndexInFarmingPageListener(listener)
-	Settings:SetListener(Settings.FARMING_PAGE_RATE_METRIC_INDEX, listener)
-end
-
-function Settings:SetRateMetricTickInFarmingPageListener(listener)
-	Settings:SetListener(Settings.FARMING_PAGE_RATE_METRIC_UPDATE_TICK, listener)
-end
-
-function Settings:SetShowDataForTrackedQuestsOnlyInFarmingPageListener(listener)
-	Settings:SetListener(Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY, listener)
-end
-
--- Questing Page
-
-function Settings:SetShowQuestingPageListener(listener)
-	Settings:SetListener(Settings.SHOW_QUESTING_PAGE, listener)
-end
-
-function Settings:SetHideCompletedZonesInQuestingPageListener(listener)
-	Settings:SetListener(Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES, listener)
-end
-
-function Settings:SetShowZoneQuestCountInQuestingPageListener(listener)
-	Settings:SetListener(Settings.QUESTING_PAGE_ZONE_QUEST_COUNT, listener)
-end
-
-function Settings:SetHideCompletedDungeonsInQuestingPageListener(listener)
-	Settings:SetListener(Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS, listener)
-end
-
-function Settings:SetShowDungeonPreQuestCountInQuestingPageListener(listener)
-	Settings:SetListener(Settings.QUESTING_PAGE_DUNGEON_PRE_QUEST_COUNT, listener)
-end
-
-function Settings:SetShowDungeonQuestToBringCountInQuestingPageListener(listener)
-	Settings:SetListener(Settings.QUESTING_PAGE_DUNGEON_QUEST_TO_BRING_COUNT, listener)
-end
-
-function Settings:SetShowDungeonQuestCountInQuestingPageListener(listener)
-	Settings:SetListener(Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT, listener)
-end
-
--- Notes Page
-
-function Settings:SetShowNotesPageListener(listener)
-	Settings:SetListener(Settings.SHOW_NOTES_PAGE, listener)
-end
-
--- Advanced Settings
-
-function Settings:SetLogLevelListener(listener)
-	Settings:SetListener(Settings.LOG_LEVEL, listener)
 end

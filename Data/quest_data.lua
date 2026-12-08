@@ -75,9 +75,9 @@ QuestData.Quests = {
 		["ID"] = 9,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Killing Fields",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 15,
+		["XP"] = 1050,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -99,9 +99,9 @@ QuestData.Quests = {
 		["ID"] = 11,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Riverpaw Gnoll Bounty",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Elwynn Forest",
+		["Level"] = 10,
+		["XP"] = 850,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -111,9 +111,9 @@ QuestData.Quests = {
 		["ID"] = 12,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The People's Militia",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Sentinel Tower",
+		["Level"] = 12,
+		["XP"] = 900,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -123,9 +123,9 @@ QuestData.Quests = {
 		["ID"] = 13,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The People's Militia",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Sentinel Tower",
+		["Level"] = 14,
+		["XP"] = 975,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -135,9 +135,9 @@ QuestData.Quests = {
 		["ID"] = 14,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The People's Militia",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Sentinel Tower",
+		["Level"] = 17,
+		["XP"] = 1600,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -220,9 +220,9 @@ QuestData.Quests = {
 		["ID"] = 22,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Goretusk Liver Pie",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 12,
+		["XP"] = 900,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -312,6 +312,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[36] = {
+		["ID"] = 36,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Westfall Stew",
+		["Zone"] = "Westfall",
+		["Level"] = 10,
+		["XP"] = 420,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[37] = {
 		["ID"] = 37,
 		["FactionRestriction"] = "Alliance",
@@ -328,9 +340,9 @@ QuestData.Quests = {
 		["ID"] = 38,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Westfall Stew",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 13,
+		["XP"] = 900,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -376,9 +388,9 @@ QuestData.Quests = {
 		["ID"] = 46,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Bounty on Murlocs",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Elwynn Forest",
+		["Level"] = 10,
+		["XP"] = 850,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -520,9 +532,9 @@ QuestData.Quests = {
 		["ID"] = 64,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Forgotten Heirloom",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 12,
+		["XP"] = 900,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -532,9 +544,9 @@ QuestData.Quests = {
 		["ID"] = 65,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Defias Brotherhood",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 18,
+		["XP"] = 1350,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -952,9 +964,9 @@ QuestData.Quests = {
 		["ID"] = 102,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Patrolling Westfall",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Sentinel Tower",
+		["Level"] = 14,
+		["XP"] = 975,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -1132,9 +1144,9 @@ QuestData.Quests = {
 		["ID"] = 123,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Collector",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Elwynn Forest",
+		["Level"] = 10,
+		["XP"] = 210,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -1216,9 +1228,9 @@ QuestData.Quests = {
 		["ID"] = 132,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Defias Brotherhood",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Lakeshire Inn",
+		["Level"] = 18,
+		["XP"] = 675,
 		["PrereqQuests"] = {
 			65
 		},
@@ -1253,9 +1265,9 @@ QuestData.Quests = {
 		["ID"] = 135,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Defias Brotherhood",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 18,
+		["XP"] = 675,
 		["PrereqQuests"] = {
 			132
 		},
@@ -1314,9 +1326,9 @@ QuestData.Quests = {
 		["ID"] = 141,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Defias Brotherhood",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Stormwind City",
+		["Level"] = 18,
+		["XP"] = 340,
 		["PrereqQuests"] = {
 			135
 		},
@@ -1327,9 +1339,9 @@ QuestData.Quests = {
 		["ID"] = 142,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Defias Brotherhood",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 18,
+		["XP"] = 1350,
 		["PrereqQuests"] = {
 			141
 		},
@@ -1340,9 +1352,9 @@ QuestData.Quests = {
 		["ID"] = 147,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Manhunt",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Elwynn Forest",
+		["Level"] = 10,
+		["XP"] = 850,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -1376,9 +1388,9 @@ QuestData.Quests = {
 		["ID"] = 151,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Poor Old Blanchy",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 14,
+		["XP"] = 1250,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -1400,9 +1412,9 @@ QuestData.Quests = {
 		["ID"] = 153,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Red Leather Bandanas",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 15,
+		["XP"] = 1050,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -1412,9 +1424,9 @@ QuestData.Quests = {
 		["ID"] = 155,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Defias Brotherhood",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 18,
+		["XP"] = 1700,
 		["PrereqQuests"] = {
 			142
 		},
@@ -1521,9 +1533,9 @@ QuestData.Quests = {
 		["ID"] = 166,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Defias Brotherhood",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 22,
+		["XP"] = 6200,
 		["PrereqQuests"] = {
 			155
 		},
@@ -1534,7 +1546,7 @@ QuestData.Quests = {
 		["ID"] = 167,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Oh Brother...",
-		["Zone"] = nil,
+		["Zone"] = "Stormwind City",
 		["Level"] = 20,
 		["XP"] = 1550,
 		["PrereqQuests"] = {
@@ -1546,9 +1558,9 @@ QuestData.Quests = {
 		["ID"] = 168,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Collecting Memories",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Stormwind City",
+		["Level"] = 18,
+		["XP"] = 1350,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -1618,9 +1630,9 @@ QuestData.Quests = {
 		["ID"] = 176,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "WANTED: \"Hogger\"",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Elwynn Forest",
+		["Level"] = 11,
+		["XP"] = 875,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -2014,9 +2026,9 @@ QuestData.Quests = {
 		["ID"] = 214,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Red Silk Bandanas",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 17,
+		["XP"] = 2950,
 		["PrereqQuests"] = {
 			155
 		},
@@ -3510,6 +3522,18 @@ QuestData.Quests = {
 		["Zone"] = "Tirisfal Glades",
 		["Level"] = 10,
 		["XP"] = 850,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[399] = {
+		["ID"] = 399,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Humble Beginnings",
+		["Zone"] = "Stormwind City",
+		["Level"] = 15,
+		["XP"] = 1050,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -12338,9 +12362,9 @@ QuestData.Quests = {
 		["ID"] = 2040,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Underground Assault",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Stormwind City",
+		["Level"] = 20,
+		["XP"] = 3700,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -15056,7 +15080,7 @@ QuestData.Quests = {
 		["ID"] = 3801,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Dark Iron Legacy",
-		["Zone"] = "Burning Steppes",
+		["Zone"] = "Blackrock Mountain",
 		["Level"] = 52,
 		["XP"] = 500,
 		["PrereqQuests"] = {
@@ -15068,7 +15092,7 @@ QuestData.Quests = {
 		["ID"] = 3802,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Dark Iron Legacy",
-		["Zone"] = "Burning Steppes",
+		["Zone"] = "Blackrock Mountain",
 		["Level"] = 52,
 		["XP"] = 9450,
 		["PrereqQuests"] = {
@@ -15549,6 +15573,7 @@ QuestData.Quests = {
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
+			4023
 		}
 	},
 	[4023] = {
@@ -15561,6 +15586,7 @@ QuestData.Quests = {
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
+			4022
 		}
 	},
 	[4024] = {
@@ -15806,6 +15832,7 @@ QuestData.Quests = {
 		["Level"] = 53,
 		["XP"] = 5550,
 		["PrereqQuests"] = {
+			4324
 		},
 		["LinkedQuests"] = {
 		}
@@ -19265,6 +19292,42 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[6181] = {
+		["ID"] = 6181,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "A Swift Message",
+		["Zone"] = "Sentinel Tower",
+		["Level"] = 10,
+		["XP"] = 210,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6261] = {
+		["ID"] = 6261,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Dungar Longdrink",
+		["Zone"] = "Stormwind City",
+		["Level"] = 10,
+		["XP"] = 210,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6281] = {
+		["ID"] = 6281,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Continue to Stormwind",
+		["Zone"] = "Westfall",
+		["Level"] = 10,
+		["XP"] = 420,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[6282] = {
 		["ID"] = 6282,
 		["FactionRestriction"] = "Horde",
@@ -19296,6 +19359,18 @@ QuestData.Quests = {
 		["Zone"] = "Stonetalon Mountains",
 		["Level"] = 21,
 		["XP"] = 1650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6285] = {
+		["ID"] = 6285,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Return to Lewis",
+		["Zone"] = "Stormwind City",
+		["Level"] = 10,
+		["XP"] = 1050,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -21111,7 +21186,7 @@ QuestData.Quests = {
 		["ID"] = 79008,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "... and that note you found",
-		["Zone"] = nil,
+		["Zone"] = "Westfall",
 		["Level"] = 22,
 		["XP"] = 1750,
 		["PrereqQuests"] = {
@@ -21121,7 +21196,7 @@ QuestData.Quests = {
 	},
 	[79192] = {
 		["ID"] = 79192,
-		["FactionRestriction"] = "Horde",
+		["FactionRestriction"] = nil,
 		["Name"] = "Stepping Stones",
 		["Zone"] = "Westfall",
 		["Level"] = 24,
@@ -21181,11 +21256,11 @@ QuestData.Quests = {
 	},
 	[79974] = {
 		["ID"] = 79974,
-		["FactionRestriction"] = "Horde",
+		["FactionRestriction"] = nil,
 		["Name"] = "Wet Job",
 		["Zone"] = "Stonetalon Mountains",
 		["Level"] = 32,
-		["XP"] = 2550,
+		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -21217,11 +21292,11 @@ QuestData.Quests = {
 	},
 	[79980] = {
 		["ID"] = 79980,
-		["FactionRestriction"] = "Horde",
+		["FactionRestriction"] = nil,
 		["Name"] = "Scramble",
 		["Zone"] = "Stonetalon Mountains",
 		["Level"] = 24,
-		["XP"] = 200,
+		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -23114,9 +23189,9 @@ QuestData.Quests = {
 		["ID"] = 92742,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Testing the Wells",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 12,
+		["XP"] = 460,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -23126,9 +23201,9 @@ QuestData.Quests = {
 		["ID"] = 92744,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Murloc Gills",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 12,
+		["XP"] = 460,
 		["PrereqQuests"] = {
 			92742
 		},
@@ -23139,9 +23214,9 @@ QuestData.Quests = {
 		["ID"] = 92745,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The State of the Mines",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 14,
+		["XP"] = 490,
 		["PrereqQuests"] = {
 			92744
 		},
@@ -23152,9 +23227,9 @@ QuestData.Quests = {
 		["ID"] = 92747,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Moonbrook Espionage",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 15,
+		["XP"] = 800,
 		["PrereqQuests"] = {
 			92745
 		},
@@ -23165,9 +23240,9 @@ QuestData.Quests = {
 		["ID"] = 92748,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Explosive Consultation",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 16,
+		["XP"] = 575,
 		["PrereqQuests"] = {
 			92747
 		},
@@ -23178,9 +23253,9 @@ QuestData.Quests = {
 		["ID"] = 92749,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "A Dynamite Plan",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Stormwind City",
+		["Level"] = 16,
+		["XP"] = 575,
 		["PrereqQuests"] = {
 			92748
 		},
@@ -23191,9 +23266,9 @@ QuestData.Quests = {
 		["ID"] = 92750,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Detonation at a Distance",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Stormwind City",
+		["Level"] = 16,
+		["XP"] = 120,
 		["PrereqQuests"] = {
 			92748
 		},
@@ -23204,9 +23279,9 @@ QuestData.Quests = {
 		["ID"] = 92751,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Detonation at a Distance",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Stormwind City",
+		["Level"] = 16,
+		["XP"] = 120,
 		["PrereqQuests"] = {
 			92750
 		},
@@ -23376,9 +23451,33 @@ QuestData.Quests = {
 		["ID"] = 92909,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Harvesting the Harvesters",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 15,
+		["XP"] = 800,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92910] = {
+		["ID"] = 92910,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Harvesting the Harvesters",
+		["Zone"] = "Westfall",
+		["Level"] = 15,
+		["XP"] = 800,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92911] = {
+		["ID"] = 92911,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Harvesting the Harvesters",
+		["Zone"] = "Westfall",
+		["Level"] = 15,
+		["XP"] = 1050,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -25466,6 +25565,7 @@ QuestData.Quests = {
 		["Level"] = 53,
 		["XP"] = 12100,
 		["PrereqQuests"] = {
+			95309
 		},
 		["LinkedQuests"] = {
 		}
@@ -25490,6 +25590,7 @@ QuestData.Quests = {
 		["Level"] = 53,
 		["XP"] = 2400,
 		["PrereqQuests"] = {
+			96369
 		},
 		["LinkedQuests"] = {
 		}
@@ -26389,6 +26490,7 @@ QuestData.Quests = {
 		["Level"] = 53,
 		["XP"] = 11550,
 		["PrereqQuests"] = {
+			96335
 		},
 		["LinkedQuests"] = {
 		}
@@ -26401,6 +26503,7 @@ QuestData.Quests = {
 		["Level"] = 53,
 		["XP"] = 2400,
 		["PrereqQuests"] = {
+			95454
 		},
 		["LinkedQuests"] = {
 		}
@@ -27566,6 +27669,18 @@ QuestData.Quests = {
 		["Zone"] = "Undercity",
 		["Level"] = 40,
 		["XP"] = 3150,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[97894] = {
+		["ID"] = 97894,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Business in Auberdine",
+		["Zone"] = "Stormwind City",
+		["Level"] = 17,
+		["XP"] = 625,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {

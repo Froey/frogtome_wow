@@ -58,12 +58,14 @@ function Dungeon:GetAllDungeonsForFaction(faction)
 end
 
 -- Returns information for dungeons appropriate for the provided level.
-function Dungeon:GetDungeons(level)
+function Dungeon:GetDungeons(level, includeAllAttunementDungeons)
 	local dungeons = {}
 	for _, dungeon in ipairs(Dungeon:GetAllDungeons()) do
 		if not level then
 			table.insert(dungeons, dungeon)
 		elseif dungeon["MinLevel"] <= level and level <= dungeon["MaxLevel"] then
+			table.insert(dungeons, dungeon)
+		elseif includeAllAttunementDungeons and #dungeon.Attunements > 0 then
 			table.insert(dungeons, dungeon)
 		end
 	end
@@ -72,17 +74,19 @@ function Dungeon:GetDungeons(level)
 end
 
 -- Returns information for dungeons appropriate for the provided level, pertinent to the provided faction.
-function Dungeon:GetDungeonsForFaction(level, faction)
+function Dungeon:GetDungeonsForFaction(level, faction, includeAllAttunementDungeons)
 	if not faction then
 		faction = Character:GetFaction()
 	end
 	
 	local dungeons = {}
-	for _, dungeon in ipairs(Dungeon:GetDungeons(level)) do
+	for _, dungeon in ipairs(Dungeon:GetDungeons(level, includeAllAttunementDungeons)) do
 		local dungeonZone = Dungeon:GetDungeonZone(dungeon)
 		if dungeonZone and (not dungeonZone.IsCity or dungeonZone.Territory == faction) then
 			table.insert(dungeons, dungeon)
 		elseif #Dungeon:GetDungeonQuestsForFaction(dungeon, faction) > 0 or #Dungeon:GetDungeonMidQuestsForFaction(dungeon, faction) > 0 then
+			table.insert(dungeons, dungeon)
+		elseif includeAllAttunementDungeons and #dungeon.Attunements > 0 then
 			table.insert(dungeons, dungeon)
 		end
 	end
@@ -287,4 +291,19 @@ function Dungeon:GetIncompleteDungeonQuestsForFaction(dungeon, faction, includeL
 	end
 	
 	return quests
+end
+
+function Dungeon:GetDungeonAttunementsForFaction(dungeon, faction, includeLinked)
+	if not faction then
+		faction = Character:GetFaction()
+	end
+	
+	local attunements = {}
+	for _, attunement in pairs(dungeon.Attunements) do
+		if not attunement.FactionRestriction or attunement.FactionRestriction == faction then
+			table.insert(attunements, attunement)
+		end
+	end
+	
+	return attunements
 end

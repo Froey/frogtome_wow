@@ -17,6 +17,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Ragefire Chasm",
 		["MinLevel"] = 13,
 		["MaxLevel"] = 18,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Horde
 			5728,
@@ -35,6 +37,8 @@ DungeonData.Dungeons = {
 		["Name"] = "The Hall of Thanes",
 		["MinLevel"] = 13,
 		["MaxLevel"] = 20,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Alliance
 			96393,
@@ -52,6 +56,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Ruins of Lordaeron",
 		["MinLevel"] = 15,
 		["MaxLevel"] = 22,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Horde
 			92422,
@@ -75,6 +81,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Wailing Caverns",
 		["MinLevel"] = 15,
 		["MaxLevel"] = 24,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Neutral
 			1491,
@@ -95,6 +103,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Deadmines",
 		["MinLevel"] = 17,
 		["MaxLevel"] = 26,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Alliance
 			166,
@@ -114,6 +124,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Shadowfang Keep",
 		["MinLevel"] = 20,
 		["MaxLevel"] = 30,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Horde
 			1013,
@@ -129,6 +141,8 @@ DungeonData.Dungeons = {
 		["Name"] = "The Stockade",
 		["MinLevel"] = 22, -- TODO: Needs Verifying
 		["MaxLevel"] = 30, -- TODO: Needs Verifying
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			377,
 			378,
@@ -145,6 +159,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Blackfathom Deeps",
 		["MinLevel"] = 24,
 		["MaxLevel"] = 32,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			971,
 			1198,
@@ -168,6 +184,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Excavation Site: Wetlands",
 		["MinLevel"] = 26,
 		["MaxLevel"] = 33,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			95646,
 			95647,
@@ -191,6 +209,49 @@ DungeonData.Dungeons = {
 		["Name"] = "City of Dalaran",
 		["MinLevel"] = 28,
 		["MaxLevel"] = 35,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 277507,
+				["Name"] = "Dalaran Sewer Key",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Alliance
+					92458,
+					-- Horde
+					92434
+				}
+			},
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 275989,
+				["Name"] = "Tome of Dalaran",
+				["Type"] = "BOSS",
+				["Needed"] = false,
+				["EveryoneNeeds"] = false,
+				["Location"] = "Silverpine Forest",
+				["Items"] = {
+					{
+						["ID"] = 276561,
+						["Name"] = "Black Tome",
+						["Location"] = "Shadowfang Keep",
+						["Items"] = {
+						},
+						["Quests"] = {
+						}
+					}
+				},
+				["Quests"] = {
+				}
+			}
+		},
 		["Quests"] = {
 			92456,
 			92457,
@@ -212,6 +273,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Razorfen Kraul",
 		["MinLevel"] = 29,
 		["MaxLevel"] = 38,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Neutral
 			1221,
@@ -235,6 +298,24 @@ DungeonData.Dungeons = {
 		["Name"] = "Gnomeregan",
 		["MinLevel"] = 29,
 		["MaxLevel"] = 38,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = "Horde",
+				["ID"] = 9173,
+				["Name"] = "Goblin Transponder",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = true,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Horde
+					2843
+				}
+			}
+		},
 		["Quests"] = {
 			2841,
 			2843,
@@ -255,6 +336,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Scarlet Graveyard",
 		["MinLevel"] = 30,
 		["MaxLevel"] = 38,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Horde
 			1113
@@ -269,6 +352,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Scarlet Library",
 		["MinLevel"] = 33,
 		["MaxLevel"] = 41,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Alliance
 			1053,
@@ -288,6 +373,8 @@ DungeonData.Dungeons = {
 		["Name"] = "The Drowned City",
 		["MinLevel"] = 35,
 		["MaxLevel"] = 42,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Neutral
 			95789,
@@ -309,6 +396,22 @@ DungeonData.Dungeons = {
 		["Name"] = "Scarlet Armory",
 		["MinLevel"] = 36,
 		["MaxLevel"] = 44,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 7146,
+				["Name"] = "The Scarlet Key",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = "Scarlet Library",
+				["Items"] = {
+				},
+				["Quests"] = {
+				}
+			}
+		},
 		["Quests"] = {
 			-- Alliance
 			1053,
@@ -324,6 +427,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Razorfen Downs",
 		["MinLevel"] = 37,
 		["MaxLevel"] = 46,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Alliance
 			3636,
@@ -345,6 +450,22 @@ DungeonData.Dungeons = {
 		["Name"] = "Scarlet Cathedral",
 		["MinLevel"] = 38,
 		["MaxLevel"] = 46,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 7146,
+				["Name"] = "The Scarlet Key",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = "Scarlet Library",
+				["Items"] = {
+				},
+				["Quests"] = {
+				}
+			}
+		},
 		["Quests"] = {
 			-- Alliance
 			1053,
@@ -360,6 +481,26 @@ DungeonData.Dungeons = {
 		["Name"] = "Krol'dok Stronghold",
 		["MinLevel"] = 40,
 		["MaxLevel"] = 47,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 267089,
+				["Name"] = "Krol'dok Compound Key",
+				["Type"] = "SKIP",
+				["Needed"] = false,
+				["EveryoneNeeds"] = false,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Alliance
+					94981,
+					-- Horde
+					94974
+				}
+			}
+		},
 		["Quests"] = {
 			-- Horde
 			94968,
@@ -376,6 +517,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Uldaman",
 		["MinLevel"] = 41,
 		["MaxLevel"] = 51,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			17,
 			704,
@@ -414,6 +557,31 @@ DungeonData.Dungeons = {
 		["Name"] = "Zul'Farrak",
 		["MinLevel"] = 44,
 		["MaxLevel"] = 54,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 9240,
+				["Name"] = "Mallet of Zul'Farrak",
+				["Type"] = "BOSS",
+				["Needed"] = false,
+				["EveryoneNeeds"] = false,
+				["Location"] = "The Hinterlands",
+				["Items"] = {
+					{
+						["ID"] = 9241,
+						["Name"] = "Sacred Mallet",
+						["Location"] = "The Hinterlands",
+						["Items"] = {
+						},
+						["Quests"] = {
+						}
+					}
+				},
+				["Quests"] = {
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
 			2768,
@@ -436,6 +604,24 @@ DungeonData.Dungeons = {
 		["Name"] = "Maraudon",
 		["MinLevel"] = 46,
 		["MaxLevel"] = 55,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 17191,
+				["Name"] = "Scepter of Celebras",
+				["Type"] = "SKIP",
+				["Needed"] = false,
+				["EveryoneNeeds"] = false,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Neutral
+					7046
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
 			7067,
@@ -463,6 +649,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Alcaz Prison",
 		["MinLevel"] = 48,
 		["MaxLevel"] = 55,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Alliance
 			96772,
@@ -487,6 +675,24 @@ DungeonData.Dungeons = {
 		["Name"] = "Sunken Temple",
 		["MinLevel"] = 50,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 13704,
+				["Name"] = "Yeh'kinya's Scroll",
+				["Type"] = "ENTRY",
+				["Needed"] = false,
+				["EveryoneNeeds"] = false,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Neutral
+					3528
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
 			1446,
@@ -510,6 +716,24 @@ DungeonData.Dungeons = {
 		["Name"] = "Blackrock Depths",
 		["MinLevel"] = 52,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 11000,
+				["Name"] = "Shadowforge Key",
+				["Type"] = "WING",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Neutral
+					3802
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
 			3802,
@@ -540,9 +764,11 @@ DungeonData.Dungeons = {
 	},
 	{ -- VERIFIED: H
 		["Zone"] = "Feralas",
-		["Name"] = "Dire Maul (East)",
+		["Name"] = "Dire Maul: East",
 		["MinLevel"] = 54,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Neutral
 			5526,
@@ -560,6 +786,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Lower Blackrock Spire",
 		["MinLevel"] = 55,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Neutral
 			4729,
@@ -586,6 +814,8 @@ DungeonData.Dungeons = {
 		["Name"] = "Blackmaw Hold",
 		["MinLevel"] = 55,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Neutral
 			92066,
@@ -606,9 +836,25 @@ DungeonData.Dungeons = {
 	},
 	{ -- VERIFIED: H
 		["Zone"] = "Feralas",
-		["Name"] = "Dire Maul (West)",
+		["Name"] = "Dire Maul: West",
 		["MinLevel"] = 56,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 18249,
+				["Name"] = "Crescent Key",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = "Dire Maul: East",
+				["Items"] = {
+				},
+				["Quests"] = {
+				}
+			}
+		},
 		["Quests"] = {
 		},
 		["MidQuests"] = {
@@ -618,9 +864,25 @@ DungeonData.Dungeons = {
 	},
 	{ -- VERIFIED: H
 		["Zone"] = "Feralas",
-		["Name"] = "Dire Maul (North)",
+		["Name"] = "Dire Maul: North",
 		["MinLevel"] = 56,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 18249,
+				["Name"] = "Crescent Key",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = "Dire Maul: East",
+				["Items"] = {
+				},
+				["Quests"] = {
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
 			-- Alliance
@@ -641,6 +903,8 @@ DungeonData.Dungeons = {
 		["Name"] = "The Shaper's Terrace",
 		["MinLevel"] = 58,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+		},
 		["Quests"] = {
 			-- Alliance
 			95924,
@@ -657,26 +921,61 @@ DungeonData.Dungeons = {
 	},
 	{ -- VERIFIED: H
 		["Zone"] = "Eastern Plaguelands",
-		["Name"] = "Stratholme (Main Gate)",
+		["Name"] = "Stratholme: Live",
 		["MinLevel"] = 58,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 7146,
+				["Name"] = "The Scarlet Key",
+				["Type"] = "WING",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = "Scarlet Library",
+				["Items"] = {
+				},
+				["Quests"] = {
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
-			5122,
+			5212,
 			5214,
 			5251,
+			5243,
 			5282,
 			5848
 		},
 		["MidQuests"] = {
+			-- Neutral
+			5122,
 			5262
 		}
 	},
 	{ -- NEEDS VERIFIED
 		["Zone"] = "Eastern Plaguelands",
-		["Name"] = "Stratholme (Service Gate)",
+		["Name"] = "Stratholme: Dead",
 		["MinLevel"] = 58,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 12382,
+				["Name"] = "Key to the City",
+				["Type"] = "SKIP",
+				["Needed"] = false,
+				["EveryoneNeeds"] = false,
+				["Location"] = "Stratholme: Dead",
+				["Items"] = {
+				},
+				["Quests"] = {
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
 			5243,
@@ -696,6 +995,26 @@ DungeonData.Dungeons = {
 		["Name"] = "Scholomance",
 		["MinLevel"] = 58,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 13704,
+				["Name"] = "Skeleton Key",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Alliance
+					5505,
+					-- Horde
+					5511
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
 			5529,
@@ -719,6 +1038,24 @@ DungeonData.Dungeons = {
 		["Name"] = "Upper Blackrock Spire",
 		["MinLevel"] = 59,
 		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 12344,
+				["Name"] = "Seal of Ascension",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = false,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Neutral
+					4743
+				}
+			}
+		},
 		["Quests"] = {
 			-- Neutral
 			4735,
@@ -735,6 +1072,60 @@ DungeonData.Dungeons = {
 		["MidQuests"] = {
 			-- Neutral
 			7761
+		}
+	},
+	{ -- NEEDS VERIFIED
+		["Zone"] = "Winterspring",
+		["Name"] = "Barrow Deeps",
+		["MinLevel"] = 60,
+		["MaxLevel"] = 60,
+		["Attunements"] = {
+		},
+		["Quests"] = {
+		},
+		["MidQuests"] = {
+		}
+	},
+	{ -- NEEDS VERIFIED
+		["Zone"] = "Mount Hyjal",
+		["Name"] = "Hyjal Summit",
+		["MinLevel"] = 60,
+		["MaxLevel"] = 60,
+		["Attunements"] = {
+		},
+		["Quests"] = {
+		},
+		["MidQuests"] = {
+		}
+	},
+	{ -- NEEDS VERIFIED
+		["Zone"] = "Dustwallow Marsh",
+		["Name"] = "Onyxia's Lair",
+		["MinLevel"] = 60,
+		["MaxLevel"] = 60,
+		["Attunements"] = {
+			{
+				["Manifestation"] = "ITEM",
+				["FactionRestriction"] = nil,
+				["ID"] = 16309,
+				["Name"] = "Drakefire Amulet",
+				["Type"] = "ENTRY",
+				["Needed"] = true,
+				["EveryoneNeeds"] = true,
+				["Location"] = nil,
+				["Items"] = {
+				},
+				["Quests"] = {
+					-- Alliance
+					6502,
+					-- Horde
+					6602
+				}
+			}
+		},
+		["Quests"] = {
+		},
+		["MidQuests"] = {
 		}
 	}
 }

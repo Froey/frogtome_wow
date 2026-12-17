@@ -172,6 +172,11 @@ Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS] = true
 Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS] = false
 Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS] = true
 
+Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS = "DungeonsPageAlwaysShowAttunementDungeons"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS] = true
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS] = false
+
 Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT = "DungeonsPageShowPreQuestCount"
 Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT] = false
 Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT] = false
@@ -186,6 +191,11 @@ Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT = "DungeonsPageShowQuestCompl
 Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT] = false
 Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT] = false
 Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT] = true
+
+Settings.DUNGEONS_PAGE_SHOW_COMPLETED_ATTUNEMENT_STEPS = "DungeonsPageShowCompletedAttunementSteps"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_ATTUNEMENT_STEPS] = true
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_ATTUNEMENT_STEPS] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_ATTUNEMENT_STEPS] = false
 
 Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS = "DungeonsPageShowCompletedQuests"
 Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS] = true
@@ -542,6 +552,14 @@ function Settings:SetShowingCompletedDungeonsInDungeonsPage(value, listener)
 	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS, value, listener)
 end
 
+function Settings:IsAlwaysShowingAttunementDungeonsInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS)
+end
+
+function Settings:SetAlwaysShowingAttunementDungeonsInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS, value, listener)
+end
+
 function Settings:IsShowingPrequestCountInDungeonsPage()
 	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT)
 end
@@ -564,6 +582,14 @@ end
 
 function Settings:SetShowingQuestCompletionCountInDungeonsPage(value, listener)
 	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT, value, listener)
+end
+
+function Settings:IsShowingCompletedAttunementStepsInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_ATTUNEMENT_STEPS)
+end
+
+function Settings:SetShowingCompletedAttunementStepsInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_COMPLETED_ATTUNEMENT_STEPS, value, listener)
 end
 
 function Settings:IsShowingCompletedQuestsInDungeonsPage()

@@ -62,6 +62,31 @@ function Inventory:GetContainerRemainingSpace(index)
 	return API.GetCharacterContainerAvailableSpace(index)
 end
 
+-- Returns whether or not the current character has at least one of the specified item (by ID).
+function Inventory:HasItem(id, includeBank)
+	return C_Item.GetItemCount(id, includeBank, false, false, false) > 0
+end
+
+-- Returns whether or not the current character has the specified item (by ID) on their person.
+function Inventory:IsItemOnPerson(id)
+	return Inventory:HasItem(id, false)
+end
+
+-- Returns whether or not the current character has the specified item (by ID) equipped.
+function Inventory:IsItemEquipped(id)
+	return C_Item.IsEquippedItem(id)
+end
+
+-- Returns whether or not the current character has the specified item (by ID) in their bags.
+function Inventory:IsItemInBags(id)
+	return Inventory:HasItem(id, false) and not Inventory:IsItemEquipped(id)
+end
+
+-- Returns whether or not the current character has the specified item (by ID) in their bank.
+function Inventory:IsItemInBank(id)
+	return Inventory:HasItem(id, true) and not Inventory:HasItem(id, false)
+end
+
 ----------------------------------
 -- Specific Container Functions --
 ----------------------------------

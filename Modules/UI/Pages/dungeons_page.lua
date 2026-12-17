@@ -7,8 +7,10 @@ if not Frogtome.UI.Pages then
 end
 Frogtome.UI.Pages.Dungeons = {}
 
+local Character = Frogtome.Core.Character
 local Dungeon = Frogtome.Core.Dungeon
 local DungeonsPage = Frogtome.UI.Pages.Dungeons
+local Inventory = Frogtome.Core.Inventory
 local Log = Frogtome.Root.Log
 local Quest = Frogtome.Core.Quest
 local QuestData = Frogtome.Data.QuestData
@@ -28,7 +30,9 @@ function DungeonsPage:GetDungeonsToDisplay()
 	local dungeons = {}
 	
 	local currentLevel = XP:GetCurrentLevel()
-	for _, dungeon in ipairs(Dungeon.GetDungeonsForFaction()) do
+	local currentFaction = Character:GetFaction()
+	local includeAllAttunementDungeons = Settings:IsAlwaysShowingAttunementDungeonsInDungeonsPage()
+	for _, dungeon in ipairs(Dungeon:GetDungeonsForFaction(currentLevel, currentFaction, includeAllAttunementDungeons)) do
 		local includeDungeon = true
 		
 		if not Settings:IsShowingLowDungeonsInDungeonsPage() and dungeon.MaxLevel < currentLevel then
@@ -41,6 +45,10 @@ function DungeonsPage:GetDungeonsToDisplay()
 		
 		if not Settings:IsShowingCompletedDungeonsInDungeonsPage() and #Dungeon:GetIncompleteDungeonQuestsForFaction(dungeon, nil, true) == 0 then
 			includeDungeon = false
+		end
+		
+		if includeAllAttunementDungeons and #dungeon.Attunements > 0  then
+			includeDungeon = true
 		end
 		
 		if includeDungeon then
@@ -424,6 +432,35 @@ end
 -- Display Update Process --
 ----------------------------
 
+function DungeonsPage:CreateAttunementDescription(attunement)
+	local neededPiece = ""
+	if attunement.Needed == true then
+		neededPiece = "|cffffff00REQUIRED|r"
+	elseif attunement.Needed == false then
+		neededPiece = "Optionally used"
+	end
+	
+	local typePiece = ""
+	if attunement.Type == "ENTRY" then
+		typePiece = "entry"
+	elseif attunement.Type == "WING" then
+		typePiece = "area/wing"
+	elseif attunement.Type == "SKIP" then
+		typePiece = "skip"
+	elseif attunement.Type == "BOSS" then
+		typePiece = "boss"
+	end
+	
+	local everyoneNeedsPiece = ""
+	if attunement.EveryoneNeeds == true then
+		everyoneNeedsPiece = "|cffffff00EVERYONE|r"
+	elseif attunement.EveryoneNeeds == false then
+		everyoneNeedsPiece = "Only one person"
+	end
+	
+	return neededPiece .. " for " .. typePiece .. ". " .. everyoneNeedsPiece .. " needs it."
+end
+
 function DungeonsPage:GetLinearPrereqQuests(quest, reverse)
 	local prereqQuests = {}
 	for _, prereqQuestId in ipairs(quest.PrereqQuests) do
@@ -467,6 +504,50 @@ function DungeonsPage:GetLinearPrereqQuests(quest, reverse)
 	return prereqQuests
 end
 
+function DungeonsPage:UpdateItemAttunementUi(itemAttunementUi, isPrereq)
+	DungeonsPage:UpdateItemUi(itemAttunementUi, isPrereq)
+	
+	for _, itemRequirementUi in pairs(itemAttunementUi.ItemRequirements) do
+		DungeonsPage:UpdateItemUi(itemRequirementUi, true)
+	end
+	for _, questRequirementUi in pairs(itemAttunementUi.QuestRequirements) do
+		DungeonsPage:UpdateQuestUi(questRequirementUi, true)
+	end
+end
+
+function DungeonsPage:UpdateItemUi(itemUi, isPrereq)
+	local statusText, statusColor
+	if Inventory:IsItemOnPerson(itemUi.Item.ID) then
+		statusText = "On Person"
+		if isPrereq then
+			statusColor = 0x007700
+		else
+			statusColor = 0x00FF00
+		end
+	elseif Inventory:IsItemInBank(itemUi.Item.ID) then
+		statusText = "In Bank"
+		if isPrereq then
+			statusColor = 0x777700
+		else
+			statusColor = 0xFFFF00
+		end
+	else
+		statusText = "Unowned"
+		if isPrereq then
+			statusColor = 0x770000
+		else
+			statusColor = 0xFF0000
+		end
+	end
+	
+	UI:ApplyTextWidgetFont(itemUi.ItemNameText, statusColor)
+	if itemUi.ItemLocationText then
+		UI:ApplyTextWidgetFont(itemUi.ItemLocationText, statusColor)
+	end
+	UI:ApplyTextWidgetFont(itemUi.ItemStatusText, statusColor)
+	itemUi.ItemStatusText:SetText(statusText)
+end
+
 function DungeonsPage:UpdateQuestUi(questUi, isPrereq)
 	local statusText, statusColor
 	if Quest:HasCompletedQuest(questUi.Quest.ID, true) then
@@ -479,16 +560,16 @@ function DungeonsPage:UpdateQuestUi(questUi, isPrereq)
 	elseif QuestLog:IsOnQuest(questUi.Quest.ID) then
 		statusText = "In Log"
 		if isPrereq then
-			statusColor = 0x007777
+			statusColor = 0x004477
 		else
-			statusColor = 0x00FFFF
+			statusColor = 0x0077FF
 		end
 	elseif Quest:HasCompletedPrerequisiteQuests(questUi.Quest.ID) then
 		statusText = "Available"
 		if isPrereq then
-			statusColor = 0x777777
+			statusColor = 0x777700
 		else
-			statusColor = 0xFFFFFF
+			statusColor = 0xFFFF00
 		end
 	else
 		statusText = "Locked"
@@ -517,15 +598,18 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 	local showLowDungeonsSetting = Settings:IsShowingLowDungeonsInDungeonsPage()
 	local showHighDungeonsSetting = Settings:IsShowingHighDungeonsInDungeonsPage()
 	local showCompletedDungeonsSetting = Settings:IsShowingCompletedDungeonsInDungeonsPage()
+	local alwaysShowAttunementDungeonsSetting = Settings:IsAlwaysShowingAttunementDungeonsInDungeonsPage()
 	
 	local mismatchedDungeonSettings = false
 	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.ExpandedFrameView.ShowLowDungeonsSetting == showLowDungeonsSetting)
 	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.ExpandedFrameView.ShowHighDungeonsSetting == showHighDungeonsSetting)
 	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.ExpandedFrameView.ShowCompletedDungeonsSetting == showCompletedDungeonsSetting)
+	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.ExpandedFrameView.AlwaysShowAttunementDungeonsSetting == alwaysShowAttunementDungeonsSetting)
 	
 	DungeonsPage.Page.ExpandedFrameView.ShowLowDungeonsSetting = showLowDungeonsSetting
 	DungeonsPage.Page.ExpandedFrameView.ShowHighDungeonsSetting = showHighDungeonsSetting
 	DungeonsPage.Page.ExpandedFrameView.ShowCompletedDungeonsSetting = showCompletedDungeonsSetting
+	DungeonsPage.Page.ExpandedFrameView.AlwaysShowAttunementDungeonsSetting = alwaysShowAttunementDungeonsSetting
 	
 	if mismatchedDungeonSettings then
 		DungeonsPage.Dungeons = DungeonsPage:GetDungeonsToDisplay()
@@ -563,12 +647,14 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 		local dungeonTableFrame = DungeonsPage.DungeonTableFrames[selectedDungeon.Name]
 		
 		local characterFullyLoaded = State:IsCharacterFullyLoaded()
+		local showCompletedAttunementStepsSetting = Settings:IsShowingCompletedAttunementStepsInDungeonsPage()
 		local showCompletedQuestsSetting = Settings:IsShowingCompletedQuestsInDungeonsPage()
 		local showCompletedPreQuestsSetting = Settings:IsShowingCompletedPreQuestsInDungeonsPage()
 		
 		local mismatchedQuestSettings = false
 		if dungeonTableFrame then
 			mismatchedQuestSettings = mismatchedQuestSettings or not (dungeonTableFrame.CharacterFullyLoaded == characterFullyLoaded)
+			mismatchedQuestSettings = mismatchedQuestSettings or not (dungeonTableFrame.ShowCompletedAttunementStepsSetting == showCompletedAttunementStepsSetting)
 			mismatchedQuestSettings = mismatchedQuestSettings or not (dungeonTableFrame.ShowCompletedQuestsSetting == showCompletedQuestsSetting)
 			mismatchedQuestSettings = mismatchedQuestSettings or not (dungeonTableFrame.ShowCompletedPreQuestsSetting == showCompletedPreQuestsSetting)
 		end
@@ -582,13 +668,25 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 			DungeonsPage.DungeonTableFrames[selectedDungeon.Name] = dungeonTableFrame
 			
 			dungeonTableFrame.CharacterFullyLoaded = characterFullyLoaded
+			dungeonTableFrame.ShowCompletedAttunementStepsSetting = showCompletedAttunementStepsSetting
 			dungeonTableFrame.ShowCompletedQuestsSetting = showCompletedQuestsSetting
 			dungeonTableFrame.ShowCompletedPreQuestsSetting = showCompletedPreQuestsSetting
 			
 			local rowIndex = 1
 			local y = 0
 			
-			-- Collect all quests and figure out what sections we need to show
+			-- Collect all attunements/quests and figure out what sections we need to show
+			
+			local questAttunements = {}
+			local itemAttunements = {}
+			for _, attunement in ipairs(Dungeon:GetDungeonAttunementsForFaction(selectedDungeon)) do
+				if attunement.Manifestation == "QUEST" then
+					table.insert(questAttunements, attunement)
+				end
+				if attunement.Manifestation == "ITEM" then
+					table.insert(itemAttunements, attunement)
+				end
+			end
 			
 			local gatedQuests = {}
 			local ungatedQuests = {}
@@ -609,12 +707,109 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 				end
 			end
 			
+			-- Item Attunement Section
+			
+			dungeonTableFrame.ItemAttunements = {}
+			if #itemAttunements > 0 then
+				UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
+				UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "Attunement Items", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 1, rowIndex)
+				
+				rowIndex = rowIndex + 1
+				y = y - 24
+				
+				for _, itemAttunement in ipairs(itemAttunements) do
+					local itemAttunementUi = {}
+					
+					UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
+					
+					itemAttunementUi.Item = itemAttunement
+					itemAttunementUi.ItemNameText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, itemAttunement.Name, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
+					UI:ApplyTooltipToWidget(itemAttunementUi.ItemNameText, "ANCHOR_RIGHT", function()
+						return DungeonsPage:CreateAttunementDescription(itemAttunement)
+					end)
+					if #itemAttunement.Quests == 0 then
+						itemAttunementUi.ItemLocationText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, itemAttunement.Location, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 4, rowIndex)
+					end
+					itemAttunementUi.ItemStatusText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 5, rowIndex)
+					
+					rowIndex = rowIndex + 1
+					y = y - 20
+					
+					-- Build the list of requirements. Unless Blizzard devises a really whacky attunement, requirements
+					-- will either be entirely quests or entirely items (or no requirements); this will handle itself.
+					itemAttunementUi.ItemRequirements = {}
+					for _, itemRequirement in ipairs(itemAttunement.Items) do
+						-- TODO: We might have to deal with nested required items in the future. Right now it's not necessary
+						if Settings:IsShowingCompletedAttunementStepsInDungeonsPage() or not Inventory:HasItem(itemAttunement.ID, true) then
+							local itemRequirementUi = {}
+							
+							UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
+							
+							itemRequirementUi.Item = itemRequirement
+							itemRequirementUi.ItemNameText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, itemRequirement.Name, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 3, rowIndex)
+							itemRequirementUi.ItemLocationText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, itemRequirement.Location, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 4, rowIndex)
+							itemRequirementUi.ItemStatusText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 5, rowIndex)
+							
+							rowIndex = rowIndex + 1
+							y = y - 20
+							
+							itemAttunementUi.ItemRequirements[itemRequirement.ID] = itemRequirementUi
+						end
+					end
+					itemAttunementUi.QuestRequirements = {}
+					for _, questRequirementId in ipairs(itemAttunement.Quests) do
+						local questRequirement = QuestData.Quests[questRequirementId]
+						if questRequirement then
+							if (not questRequirement.FactionRestriction or questRequirement.FactionRestriction == Character:GetFaction()) then
+								if Settings:IsShowingCompletedAttunementStepsInDungeonsPage() or not Quest:HasCompletedQuest(questRequirement.ID, true) then
+									local questRequirementUi = {}
+									
+									UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
+									
+									questRequirementUi.Quest = questRequirement
+									questRequirementUi.QuestNameText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, questRequirement.Name, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 3, rowIndex)
+									questRequirementUi.QuestLocationText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, questRequirement.Zone, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 4, rowIndex)
+									questRequirementUi.QuestStatusText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 5, rowIndex)
+									
+									rowIndex = rowIndex + 1
+									y = y - 20
+									
+									for _, prereqQuest in ipairs(DungeonsPage:GetLinearPrereqQuests(questRequirement, true)) do
+										if Settings:IsShowingCompletedAttunementStepsInDungeonsPage() or not Quest:HasCompletedQuest(prereqQuest.ID, true) then
+											local prereqQuestUi = {}
+											
+											UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
+											
+											prereqQuestUi.Quest = prereqQuest
+											prereqQuestUi.QuestNameText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Name, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 3, rowIndex)
+											prereqQuestUi.QuestLocationText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, prereqQuest.Zone, UIConfig.GLOBAL_LABEL_TEXT_COLOR, 4, rowIndex)
+											prereqQuestUi.QuestStatusText = UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 5, rowIndex)
+											
+											rowIndex = rowIndex + 1
+											y = y - 20
+											
+											itemAttunementUi.QuestRequirements[prereqQuest.ID] = prereqQuestUi
+										end
+									end
+									
+									itemAttunementUi.QuestRequirements[questRequirement.ID] = questRequirementUi
+								end
+							end
+						end
+					end
+					
+					dungeonTableFrame.ItemAttunements[itemAttunement.Name] = itemAttunementUi
+				end
+				
+				y = y - 20
+			end
+			
 			-- Gated Quest Section
 			
 			dungeonTableFrame.GatedQuests = {}
 			if #gatedQuests > 0 then
 				UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
-				UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "Gated Quests", UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
+				UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "Gated Quests", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 1, rowIndex)
 				
 				rowIndex = rowIndex + 1
 				y = y - 24
@@ -653,18 +848,16 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 					
 					dungeonTableFrame.GatedQuests[gatedQuest.ID] = gatedQuestUi
 				end
+				
+				y = y - 20
 			end
 			
 			-- Ungated Quest Section
 			
 			dungeonTableFrame.UngatedQuests = {}
 			if #ungatedQuests > 0 then
-				if #gatedQuests > 0 then
-					y = y - 20
-				end
-				
 				UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
-				UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "Ungated Quests", UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
+				UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "Ungated Quests", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 1, rowIndex)
 				
 				rowIndex = rowIndex + 1
 				y = y - 24
@@ -684,18 +877,16 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 					
 					dungeonTableFrame.UngatedQuests[ungatedQuest.ID] = ungatedQuestUi
 				end
+				
+				y = y - 20
 			end
 			
 			-- Dungeon Quest Section
 			
 			dungeonTableFrame.DungeonQuests = {}
 			if #dungeonQuests > 0 then
-				if #gatedQuests > 0 or #ungatedQuests > 0 then
-					y = y - 20
-				end
-				
 				UI:SetTableRowParameters(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, rowIndex, y)
-				UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "At/In Dungeon Quests", UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
+				UI:CreateTableText(DungeonsPage.Page.ExpandedFrameView.QuestTableParameters, dungeonTableFrame, "At/In Dungeon Quests", UIConfig.GLOBAL_LABEL_TEXT_COLOR, 1, rowIndex)
 				
 				rowIndex = rowIndex + 1
 				y = y - 24
@@ -740,6 +931,8 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 					
 					dungeonTableFrame.DungeonQuests[dungeonQuest.ID] = dungeonQuestUi
 				end
+				
+				y = y - 20
 			end
 			
 			y = y + 13
@@ -757,6 +950,9 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 		
 		-- Update all quest displays within the dungeon table
 		
+		for _, itemAttunementUi in pairs(dungeonTableFrame.ItemAttunements) do
+			DungeonsPage:UpdateItemAttunementUi(itemAttunementUi)
+		end
 		for _, gatedQuestUi in pairs(dungeonTableFrame.GatedQuests) do
 			DungeonsPage:UpdateQuestUi(gatedQuestUi)
 		end

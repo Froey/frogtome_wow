@@ -1582,9 +1582,9 @@ QuestData.Quests = {
 		["ID"] = 170,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "A New Threat",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Dun Morogh",
+		["Level"] = 2,
+		["XP"] = 170,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -1666,9 +1666,9 @@ QuestData.Quests = {
 		["ID"] = 179,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Dwarven Outfitters",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Dun Morogh",
+		["Level"] = 1,
+		["XP"] = 80,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -1693,6 +1693,30 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[182] = {
+		["ID"] = 182,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "The Troll Cave",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 4,
+		["XP"] = 360,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[183] = {
+		["ID"] = 183,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "The Boar Hunter",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 3,
+		["XP"] = 250,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -2075,9 +2099,9 @@ QuestData.Quests = {
 		["ID"] = 218,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Stolen Journal",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Dun Morogh",
+		["Level"] = 5,
+		["XP"] = 550,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -2207,9 +2231,9 @@ QuestData.Quests = {
 		["ID"] = 233,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Coldridge Valley Mail Delivery",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Dun Morogh",
+		["Level"] = 3,
+		["XP"] = 190,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -2219,9 +2243,9 @@ QuestData.Quests = {
 		["ID"] = 234,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Coldridge Valley Mail Delivery",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Dun Morogh",
+		["Level"] = 4,
+		["XP"] = 270,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -2456,6 +2480,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[264] = {
+		["ID"] = 264,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Until Death Do Us Part",
+		["Zone"] = "Thunder Bluff",
+		["Level"] = 15,
+		["XP"] = 550,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[267] = {
 		["ID"] = 267,
 		["FactionRestriction"] = "Alliance",
@@ -2571,6 +2607,18 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[282] = {
+		["ID"] = 282,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Senir's Observations",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 5,
+		["XP"] = 340,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -3433,9 +3481,9 @@ QuestData.Quests = {
 		["ID"] = 384,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Beer Basted Boar Ribs",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Dun Morogh",
+		["Level"] = 7,
+		["XP"] = 625,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -3534,6 +3582,18 @@ QuestData.Quests = {
 		["Zone"] = "Stormwind City",
 		["Level"] = 15,
 		["XP"] = 1050,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[400] = {
+		["ID"] = 400,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Tools for Steelgrill",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 5,
+		["XP"] = 110,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -3663,7 +3723,7 @@ QuestData.Quests = {
 		["ID"] = 420,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Senir's Observations",
-		["Zone"] = nil,
+		["Zone"] = "Dun Morogh",
 		["Level"] = 5,
 		["XP"] = 340,
 		["PrereqQuests"] = {
@@ -4316,6 +4376,18 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[493] = {
+		["ID"] = 493,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Journey to Hillsbrad Foothills",
+		["Zone"] = "Silverpine Forest",
+		["Level"] = 20,
+		["XP"] = 1150,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -5766,9 +5838,9 @@ QuestData.Quests = {
 		["ID"] = 648,
 		["FactionRestriction"] = nil,
 		["Name"] = "Rescue OOX-17/TN!",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Tanaris",
+		["Level"] = 48,
+		["XP"] = 5450,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -6867,9 +6939,9 @@ QuestData.Quests = {
 		["ID"] = 760,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Wildmane Cleansing",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Mulgore",
+		["Level"] = 10,
+		["XP"] = 1050,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -7012,9 +7084,21 @@ QuestData.Quests = {
 		["ID"] = 773,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Rite of Wisdom",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Mulgore",
+		["Level"] = 10,
+		["XP"] = 850,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[775] = {
+		["ID"] = 775,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Journey into Thunder Bluff",
+		["Zone"] = "Mulgore",
+		["Level"] = 10,
+		["XP"] = 420,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -7024,9 +7108,9 @@ QuestData.Quests = {
 		["ID"] = 776,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Rites of the Earthmother",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Thunder Bluff",
+		["Level"] = 14,
+		["XP"] = 1250,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -7506,9 +7590,9 @@ QuestData.Quests = {
 		["ID"] = 833,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "A Sacred Burial",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Mulgore",
+		["Level"] = 10,
+		["XP"] = 625,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -7558,6 +7642,19 @@ QuestData.Quests = {
 		["Level"] = 10,
 		["XP"] = 625,
 		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[838] = {
+		["ID"] = 838,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Scholomance",
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = 55,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			5098
 		},
 		["LinkedQuests"] = {
 		}
@@ -7761,6 +7858,18 @@ QuestData.Quests = {
 		["Zone"] = "The Barrens",
 		["Level"] = 18,
 		["XP"] = 1350,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[860] = {
+		["ID"] = 860,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Sergra Darkthorn",
+		["Zone"] = "Thunder Bluff",
+		["Level"] = 10,
+		["XP"] = 85,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -8769,10 +8878,11 @@ QuestData.Quests = {
 		["ID"] = 964,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Skeletal Fragments",
-		["Zone"] = nil,
-		["Level"] = -1,
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = 57,
 		["XP"] = 0,
 		["PrereqQuests"] = {
+			838
 		},
 		["LinkedQuests"] = {
 		}
@@ -11942,9 +12052,9 @@ QuestData.Quests = {
 		["ID"] = 1560,
 		["FactionRestriction"] = nil,
 		["Name"] = "Tooga's Quest",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Tanaris",
+		["Level"] = 50,
+		["XP"] = 5900,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -12113,6 +12223,18 @@ QuestData.Quests = {
 		["Zone"] = "The Barrens",
 		["Level"] = 30,
 		["XP"] = 3650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[1859] = {
+		["ID"] = 1859,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Therzok",
+		["Zone"] = "Durotar",
+		["Level"] = 10,
+		["XP"] = 210,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -12447,6 +12569,18 @@ QuestData.Quests = {
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Dolanaar Delivery",
 		["Zone"] = "Teldrassil",
+		["Level"] = 5,
+		["XP"] = 110,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[2160] = {
+		["ID"] = 2160,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Supplies to Tannok",
+		["Zone"] = "Dun Morogh",
 		["Level"] = 5,
 		["XP"] = 110,
 		["PrereqQuests"] = {
@@ -12934,6 +13068,30 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[2621] = {
+		["ID"] = 2621,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Disgraced One",
+		["Zone"] = "Swamp of Sorrows",
+		["Level"] = 50,
+		["XP"] = 1200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[2622] = {
+		["ID"] = 2622,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Missing Orders",
+		["Zone"] = "Swamp of Sorrows",
+		["Level"] = 50,
+		["XP"] = 1200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[2641] = {
 		["ID"] = 2641,
 		["FactionRestriction"] = nil,
@@ -13097,6 +13255,18 @@ QuestData.Quests = {
 		["Zone"] = "The Hinterlands",
 		["Level"] = 47,
 		["XP"] = 2100,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[2784] = {
+		["ID"] = 2784,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Fall From Grace",
+		["Zone"] = "Swamp of Sorrows",
+		["Level"] = 50,
+		["XP"] = 470,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -14180,6 +14350,42 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[3107] = {
+		["ID"] = 3107,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Consecrated Rune",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 1,
+		["XP"] = 40,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[3113] = {
+		["ID"] = 3113,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Encrypted Memorandum",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 1,
+		["XP"] = 40,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[3116] = {
+		["ID"] = 3116,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Simple Sigil",
+		["Zone"] = "Teldrassil",
+		["Level"] = 1,
+		["XP"] = 40,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[3118] = {
 		["ID"] = 3118,
 		["FactionRestriction"] = "Alliance",
@@ -14363,10 +14569,10 @@ QuestData.Quests = {
 	[3361] = {
 		["ID"] = 3361,
 		["FactionRestriction"] = "Alliance",
-		["Name"] = "A Refugee's Quandry",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Name"] = "A Refugee's Quandary",
+		["Zone"] = "Anvilmar",
+		["Level"] = 3,
+		["XP"] = 250,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -14388,9 +14594,9 @@ QuestData.Quests = {
 		["ID"] = 3364,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Scalding Mornbrew Delivery",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Dun Morogh",
+		["Level"] = 5,
+		["XP"] = 230,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -14399,10 +14605,10 @@ QuestData.Quests = {
 	[3365] = {
 		["ID"] = 3365,
 		["FactionRestriction"] = "Alliance",
-		["Name"] = "Bring Back the Bug",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Name"] = "Bring Back the Mug",
+		["Zone"] = "Anvilmar",
+		["Level"] = 5,
+		["XP"] = 450,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -15311,7 +15517,7 @@ QuestData.Quests = {
 		["Name"] = "Disharmony of Fire",
 		["Zone"] = "Badlands",
 		["Level"] = 56,
-		["XP"] = 0,
+		["XP"] = 13500,
 		["PrereqQuests"] = {
 			3906
 		},
@@ -15490,9 +15696,9 @@ QuestData.Quests = {
 	[3982] = {
 		["ID"] = 3982,
 		["FactionRestriction"] = "Horde",
-		["Name"] = "What is Going On?",
+		["Name"] = "What Is Going On?",
 		["Zone"] = "Blackrock Depths",
-		["Level"] = -1,
+		["Level"] = 54,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			3981
@@ -15503,9 +15709,9 @@ QuestData.Quests = {
 	[4001] = {
 		["ID"] = 4001,
 		["FactionRestriction"] = "Horde",
-		["Name"] = "What is Going On?",
+		["Name"] = "What Is Going On?",
 		["Zone"] = "Blackrock Depths",
-		["Level"] = -1,
+		["Level"] = 54,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			3982
@@ -15531,7 +15737,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = "Horde",
 		["Name"] = "The Royal Rescue",
 		["Zone"] = "Orgrimmar",
-		["Level"] = -1,
+		["Level"] = 59,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			4002
@@ -15594,8 +15800,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "A Taste of Flame",
 		["Zone"] = "Burning Steppes",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 58,
+		["XP"] = 11450,
 		["PrereqQuests"] = {
 			4023
 		},
@@ -16513,6 +16719,30 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[4509] = {
+		["ID"] = 4509,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Calm Before the Storm",
+		["Zone"] = "Tanaris",
+		["Level"] = 54,
+		["XP"] = 550,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[4511] = {
+		["ID"] = 4511,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Calm Before the Storm",
+		["Zone"] = "Orgrimmar",
+		["Level"] = 54,
+		["XP"] = 8150,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[4521] = {
 		["ID"] = 4521,
 		["FactionRestriction"] = "Horde",
@@ -16615,7 +16845,7 @@ QuestData.Quests = {
 		["Name"] = "The Pack Mistress",
 		["Zone"] = "Badlands",
 		["Level"] = 59,
-		["XP"] = 0,
+		["XP"] = 11850,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -16675,7 +16905,7 @@ QuestData.Quests = {
 		["Name"] = "Kibler's Exotic Pets",
 		["Zone"] = "Burning Steppes",
 		["Level"] = 59,
-		["XP"] = 0,
+		["XP"] = 12500,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -16753,6 +16983,19 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[4743] = {
+		["ID"] = 4743,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Seal of Ascension",
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			4742
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[4746] = {
 		["ID"] = 4746,
 		["FactionRestriction"] = "Horde",
@@ -16807,7 +17050,7 @@ QuestData.Quests = {
 		["Name"] = "The Darkstone Tablet",
 		["Zone"] = "Badlands",
 		["Level"] = 60,
-		["XP"] = 0,
+		["XP"] = 22200,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -16843,7 +17086,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "The Final Tablets",
 		["Zone"] = "Tanaris",
-		["Level"] = -1,
+		["Level"] = 58,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			5065
@@ -16965,7 +17208,7 @@ QuestData.Quests = {
 		["Name"] = "En-Ay-Es-Tee-Why",
 		["Zone"] = "Burning Steppes",
 		["Level"] = 59,
-		["XP"] = 0,
+		["XP"] = 12500,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -17013,7 +17256,7 @@ QuestData.Quests = {
 		["Name"] = "Mother's Milk",
 		["Zone"] = "Burning Steppes",
 		["Level"] = 60,
-		["XP"] = 0,
+		["XP"] = 18900,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -17073,7 +17316,7 @@ QuestData.Quests = {
 		["Name"] = "Warlord's Command",
 		["Zone"] = "Badlands",
 		["Level"] = 60,
-		["XP"] = 0,
+		["XP"] = 15350,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -17123,6 +17366,7 @@ QuestData.Quests = {
 		["Level"] = 60,
 		["XP"] = 0,
 		["PrereqQuests"] = {
+			4903
 		},
 		["LinkedQuests"] = {
 		}
@@ -17171,6 +17415,7 @@ QuestData.Quests = {
 		["Level"] = 60,
 		["XP"] = 0,
 		["PrereqQuests"] = {
+			4941
 		},
 		["LinkedQuests"] = {
 		}
@@ -17181,7 +17426,7 @@ QuestData.Quests = {
 		["Name"] = "Operative Bijou",
 		["Zone"] = "Badlands",
 		["Level"] = 59,
-		["XP"] = 0,
+		["XP"] = 11850,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -17335,9 +17580,9 @@ QuestData.Quests = {
 		["ID"] = 5055,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Brumeran of the Chillwind",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Winterspring",
+		["Level"] = 58,
+		["XP"] = 6200,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -17347,9 +17592,9 @@ QuestData.Quests = {
 		["ID"] = 5056,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Shy-Rotam",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Winterspring",
+		["Level"] = 60,
+		["XP"] = 8300,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -17500,6 +17745,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[5093] = {
+		["ID"] = 5093,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Call to Arms: The Plaguelands!",
+		["Zone"] = "Burning Steppes",
+		["Level"] = 50,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[5094] = {
 		["ID"] = 5094,
 		["FactionRestriction"] = "Horde",
@@ -17516,8 +17773,8 @@ QuestData.Quests = {
 		["ID"] = 5096,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Scarlet Diversions",
-		["Zone"] = nil,
-		["Level"] = -1,
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = 53,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -17540,10 +17797,11 @@ QuestData.Quests = {
 		["ID"] = 5098,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "All Along the Watchtowers",
-		["Zone"] = nil,
-		["Level"] = -1,
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = 56,
 		["XP"] = 0,
 		["PrereqQuests"] = {
+			5096
 		},
 		["LinkedQuests"] = {
 		}
@@ -17716,6 +17974,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[5160] = {
+		["ID"] = 5160,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Matron Protectorate",
+		["Zone"] = "Blackrock Spire",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[5163] = {
 		["ID"] = 5163,
 		["FactionRestriction"] = nil,
@@ -17817,7 +18087,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "The Flesh Does Not Lie",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 60,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -17829,7 +18099,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "The Active Agent",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 60,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			5212
@@ -17840,9 +18110,9 @@ QuestData.Quests = {
 	[5214] = {
 		["ID"] = 5214,
 		["FactionRestriction"] = nil,
-		["Name"] = "The Great Erza Grimm",
+		["Name"] = "The Great Ezra Grimm",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 60,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -18095,7 +18365,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Houses of the Holy",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 60,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -18155,7 +18425,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "The Archivist",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 60,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -18273,6 +18543,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[5341] = {
+		["ID"] = 5341,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Barov Family Fortune",
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[5361] = {
 		["ID"] = 5361,
 		["FactionRestriction"] = "Horde",
@@ -18381,6 +18663,32 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[5511] = {
+		["ID"] = 5511,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Key to Scholomance",
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = -1,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			5804
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[5514] = {
+		["ID"] = 5514,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Mold Rhymes With...",
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = 57,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			964
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[5515] = {
 		["ID"] = 5515,
 		["FactionRestriction"] = "Horde",
@@ -18435,8 +18743,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "A Reliquary of Purity",
 		["Zone"] = "Moonglade",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 60,
+		["XP"] = 6600,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -18448,6 +18756,18 @@ QuestData.Quests = {
 		["Name"] = "The Gordok Taste Test",
 		["Zone"] = "Dire Maul",
 		["Level"] = -1,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[5529] = {
+		["ID"] = 5529,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Plagued Hatchlings",
+		["Zone"] = "Eastern Plaguelands",
+		["Level"] = 58,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -18519,7 +18839,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Demon Dogs",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 56,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -18531,7 +18851,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Blood Tinged Skies",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 56,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -18543,7 +18863,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Carrion Grubbage",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 56,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -18813,10 +19133,36 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Of Forgotten Memories",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 57,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			5742
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[5802] = {
+		["ID"] = 5802,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Fire Plume Forged",
+		["Zone"] = "Tanaris",
+		["Level"] = 57,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			5514
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[5804] = {
+		["ID"] = 5804,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Araj's Scarab",
+		["Zone"] = "Tirisfal Glades",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			5802
 		},
 		["LinkedQuests"] = {
 		}
@@ -18838,7 +19184,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Of Lost Honor",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 58,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			5781
@@ -18851,7 +19197,7 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Of Love and Family",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 58,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			5845
@@ -18864,10 +19210,34 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Of Love and Family",
 		["Zone"] = "Eastern Plaguelands",
-		["Level"] = -1,
+		["Level"] = 60,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			5846
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[5861] = {
+		["ID"] = 5861,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Find Myranda",
+		["Zone"] = "Eastern Plaguelands",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[5862] = {
+		["ID"] = 5862,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Scarlet Subterfuge",
+		["Zone"] = "Western Plaguelands",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
 		}
@@ -19004,6 +19374,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[6024] = {
+		["ID"] = 6024,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Hameya's Plea",
+		["Zone"] = "Eastern Plaguelands",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[6025] = {
 		["ID"] = 6025,
 		["FactionRestriction"] = nil,
@@ -19023,6 +19405,30 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6029] = {
+		["ID"] = 6029,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Everlook Report",
+		["Zone"] = "Winterspring",
+		["Level"] = 52,
+		["XP"] = 2550,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6030] = {
+		["ID"] = 6030,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Duke Nicholas Zverenhoff",
+		["Zone"] = "Winterspring",
+		["Level"] = 52,
+		["XP"] = 2550,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -19395,6 +19801,54 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = 10,
 		["XP"] = 420,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6361] = {
+		["ID"] = 6361,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Bundle of Hides",
+		["Zone"] = "The Barrens",
+		["Level"] = 10,
+		["XP"] = 210,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6362] = {
+		["ID"] = 6362,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Ride to Thunder Bluff",
+		["Zone"] = "The Barrens",
+		["Level"] = 10,
+		["XP"] = 420,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6363] = {
+		["ID"] = 6363,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Tal the Wind Rider Master",
+		["Zone"] = "Thunder Bluff",
+		["Level"] = 10,
+		["XP"] = 210,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6364] = {
+		["ID"] = 6364,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Return to Jahan",
+		["Zone"] = "Thunder Bluff",
+		["Level"] = 10,
+		["XP"] = 1050,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -19787,6 +20241,71 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[6566] = {
+		["ID"] = 6566,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "What the Wind Carries",
+		["Zone"] = "Orgrimmar",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			4974
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6567] = {
+		["ID"] = 6567,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Champion of the Horde",
+		["Zone"] = "Orgrimmar",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6566
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6568] = {
+		["ID"] = 6568,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Testament of Rexxar",
+		["Zone"] = "Desolace",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6567
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6569] = {
+		["ID"] = 6569,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Oculus Illusions",
+		["Zone"] = "Western Plaguelands",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6568
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6570] = {
+		["ID"] = 6570,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Emberstrife",
+		["Zone"] = "Western Plaguelands",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6569
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[6571] = {
 		["ID"] = 6571,
 		["FactionRestriction"] = "Horde",
@@ -19794,6 +20313,98 @@ QuestData.Quests = {
 		["Zone"] = "Ashenvale",
 		["Level"] = 27,
 		["XP"] = 2750,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6582] = {
+		["ID"] = 6582,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Test of Skulls, Scryer",
+		["Zone"] = "Dustwallow Marsh",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6570
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6583] = {
+		["ID"] = 6583,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Test of Skulls, Somnus",
+		["Zone"] = "Dustwallow Marsh",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6570
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6584] = {
+		["ID"] = 6584,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Test of Skulls, Chronalis",
+		["Zone"] = "Dustwallow Marsh",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6570
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6585] = {
+		["ID"] = 6585,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Test of Skulls, Axtroz",
+		["Zone"] = "Dustwallow Marsh",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6582,
+			6583,
+			6584
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6601] = {
+		["ID"] = 6601,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Ascension...",
+		["Zone"] = "Dustwallow Marsh",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6585
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6602] = {
+		["ID"] = 6602,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Blood of the Black Dragon Champion",
+		["Zone"] = "Desolace",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			6601
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[6603] = {
+		["ID"] = 6603,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Trouble in Winterspring!",
+		["Zone"] = "Winterspring",
+		["Level"] = 56,
+		["XP"] = 575,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -19811,12 +20422,24 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[6605] = {
+		["ID"] = 6605,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Strange One",
+		["Zone"] = "Winterspring",
+		["Level"] = 54,
+		["XP"] = 550,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[6610] = {
 		["ID"] = 6610,
 		["FactionRestriction"] = nil,
 		["Name"] = "Clamlette Surprise",
 		["Zone"] = nil,
-		["Level"] = -1,
+		["Level"] = 45,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
@@ -20107,7 +20730,7 @@ QuestData.Quests = {
 		["Name"] = "The Last Element",
 		["Zone"] = "Badlands",
 		["Level"] = 54,
-		["XP"] = 0,
+		["XP"] = 10100,
 		["PrereqQuests"] = {
 			3906
 		},
@@ -20205,6 +20828,30 @@ QuestData.Quests = {
 		["Zone"] = "Orgrimmar",
 		["Level"] = 57,
 		["XP"] = 1500,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[7507] = {
+		["ID"] = 7507,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Nostro's Compendium",
+		["Zone"] = "Undercity",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[7509] = {
+		["ID"] = 7509,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Forging of Quel'Serrar",
+		["Zone"] = "Feralas",
+		["Level"] = 60,
+		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -20618,6 +21265,42 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[7926] = {
+		["ID"] = 7926,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Darkmoon Faire",
+		["Zone"] = "Orgrimmar",
+		["Level"] = 60,
+		["XP"] = 650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[8181] = {
+		["ID"] = 8181,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Confront Yeh'kinya",
+		["Zone"] = "Tanaris",
+		["Level"] = 58,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[8182] = {
+		["ID"] = 8182,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Hand of Rastakhan",
+		["Zone"] = "Tanaris",
+		["Level"] = 58,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[8250] = {
 		["ID"] = 8250,
 		["FactionRestriction"] = "Horde",
@@ -20925,6 +21608,54 @@ QuestData.Quests = {
 		["Zone"] = "Tanaris",
 		["Level"] = 45,
 		["XP"] = 3900,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[8417] = {
+		["ID"] = 8417,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Troubled Spirit",
+		["Zone"] = "Orgrimmar",
+		["Level"] = 52,
+		["XP"] = 500,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[8423] = {
+		["ID"] = 8423,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Warrior Kinship",
+		["Zone"] = "Swamp of Sorrows",
+		["Level"] = 52,
+		["XP"] = 5100,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[8424] = {
+		["ID"] = 8424,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "War on the Shadowsworn",
+		["Zone"] = "Swamp of Sorrows",
+		["Level"] = 52,
+		["XP"] = 5100,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[8425] = {
+		["ID"] = 8425,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Voodoo Feathers",
+		["Zone"] = "Swamp of Sorrows",
+		["Level"] = 52,
+		["XP"] = 12400,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -21268,11 +21999,11 @@ QuestData.Quests = {
 	},
 	[79975] = {
 		["ID"] = 79975,
-		["FactionRestriction"] = "Horde",
+		["FactionRestriction"] = nil,
 		["Name"] = "Eagle's Fist",
 		["Zone"] = "Loch Modan",
 		["Level"] = 32,
-		["XP"] = 2550,
+		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -21280,11 +22011,11 @@ QuestData.Quests = {
 	},
 	[79976] = {
 		["ID"] = 79976,
-		["FactionRestriction"] = "Horde",
+		["FactionRestriction"] = nil,
 		["Name"] = "This Must Be The Place",
 		["Zone"] = "Arathi Highlands",
 		["Level"] = 32,
-		["XP"] = 1950,
+		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -21332,7 +22063,7 @@ QuestData.Quests = {
 		["Name"] = "Show Me the Money!",
 		["Zone"] = "Stranglethorn Vale",
 		["Level"] = 60,
-		["XP"] = 0,
+		["XP"] = 8300,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -21817,6 +22548,30 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[90647] = {
+		["ID"] = 90647,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Staff of the Mountain",
+		["Zone"] = "Hermit's Abode",
+		["Level"] = 57,
+		["XP"] = 6000,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[90865] = {
+		["ID"] = 90865,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Eyes of the Watchers",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 6200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[90902] = {
 		["ID"] = 90902,
 		["FactionRestriction"] = "Horde",
@@ -21992,6 +22747,42 @@ QuestData.Quests = {
 		["Zone"] = "Azshara",
 		["Level"] = 54,
 		["XP"] = 6800,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[91696] = {
+		["ID"] = 91696,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Open Season",
+		["Zone"] = "Deadwood Den",
+		["Level"] = 58,
+		["XP"] = 6200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[91697] = {
+		["ID"] = 91697,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Meet the Elders",
+		["Zone"] = "Barkskin Burrow",
+		["Level"] = 57,
+		["XP"] = 600,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[91698] = {
+		["ID"] = 91698,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Barkskin Breakout",
+		["Zone"] = "Deadwood Den",
+		["Level"] = 58,
+		["XP"] = 4650,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -22279,6 +23070,30 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[91794] = {
+		["ID"] = 91794,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Flags of Our Forebears",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 8050,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[91883] = {
+		["ID"] = 91883,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Spear of the Skylord",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 4800,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[91920] = {
 		["ID"] = 91920,
 		["FactionRestriction"] = "Horde",
@@ -22351,6 +23166,30 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[92011] = {
+		["ID"] = 92011,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Rubble Rummage",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 6200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92017] = {
+		["ID"] = 92017,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Cleansing Winds",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 4800,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[92020] = {
 		["ID"] = 92020,
 		["FactionRestriction"] = "Horde",
@@ -22405,8 +23244,56 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "A Lost Memento",
 		["Zone"] = "Blackmaw Hold",
-		["Level"] = -1,
+		["Level"] = 55,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92100] = {
+		["ID"] = 92100,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Anywhere But Here",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 4650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92101] = {
+		["ID"] = 92101,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Lifted by Legacy",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 6200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92102] = {
+		["ID"] = 92102,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Praise",
+		["Zone"] = "Thousand Needles",
+		["Level"] = 58,
+		["XP"] = 6200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92111] = {
+		["ID"] = 92111,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Of Friend and Fur",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 57,
+		["XP"] = 600,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -22425,13 +23312,85 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[92147] = {
+		["ID"] = 92147,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Highfeather Helper",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 6200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92169] = {
+		["ID"] = 92169,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Paying Back the Pact",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 8050,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92171] = {
+		["ID"] = 92171,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Taking to New Heights",
+		["Zone"] = "Hermit's Abode",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92317] = {
+		["ID"] = 92317,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Stolen Life",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 4650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92328] = {
+		["ID"] = 92328,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Siegecraft",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 56,
+		["XP"] = 1450,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92329] = {
+		["ID"] = 92329,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Drum Up Trouble",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 8300,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[92335] = {
 		["ID"] = 92335,
 		["FactionRestriction"] = "Horde",
-		["Name"] = "Carved Centaur Totems",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Name"] = "Ashes of the Legion Ascent",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 1600,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -22545,6 +23504,18 @@ QuestData.Quests = {
 		["XP"] = 270,
 		["PrereqQuests"] = {
 			545
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92446] = {
+		["ID"] = 92446,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Head Scratcher",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 8300,
+		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
 		}
@@ -22729,6 +23700,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[92500] = {
+		["ID"] = 92500,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Bit of the Sky",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[92514] = {
 		["ID"] = 92514,
 		["FactionRestriction"] = "Horde",
@@ -22825,6 +23808,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[92533] = {
+		["ID"] = 92533,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Twisted Tools",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 6600,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[92544] = {
 		["ID"] = 92544,
 		["FactionRestriction"] = nil,
@@ -22885,6 +23880,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[92592] = {
+		["ID"] = 92592,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Final Death",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 6400,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[92594] = {
 		["ID"] = 92594,
 		["FactionRestriction"] = "Horde",
@@ -22940,6 +23947,18 @@ QuestData.Quests = {
 		["Zone"] = "Zephras Isle",
 		["Level"] = 4,
 		["XP"] = 180,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92609] = {
+		["ID"] = 92609,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Feathers in Flight",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 57,
+		["XP"] = 6000,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -23125,6 +24144,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[92701] = {
+		["ID"] = 92701,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "To Valanaar",
+		["Zone"] = "Zephras Isle",
+		["Level"] = 9,
+		["XP"] = 80,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[92703] = {
 		["ID"] = 92703,
 		["FactionRestriction"] = nil,
@@ -23292,9 +24323,9 @@ QuestData.Quests = {
 		["ID"] = 92752,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Explosive Consultation",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Stormwind City",
+		["Level"] = 16,
+		["XP"] = 575,
 		["PrereqQuests"] = {
 			92749,
 			92751
@@ -23306,11 +24337,23 @@ QuestData.Quests = {
 		["ID"] = 92753,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Destruction in Deadmines",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Westfall",
+		["Level"] = 18,
+		["XP"] = 2700,
 		["PrereqQuests"] = {
 			92752
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[92833] = {
+		["ID"] = 92833,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Ve'han's Fall",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 8300,
+		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
 		}
@@ -23519,13 +24562,25 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[92960] = {
+		["ID"] = 92960,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Siphoned Ephemeral Essence",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 6400,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[93016] = {
 		["ID"] = 93016,
 		["FactionRestriction"] = nil,
 		["Name"] = "A Brief History Lesson",
 		["Zone"] = "Shen'dralas",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 43,
+		["XP"] = 360,
 		["PrereqQuests"] = {
 			96018
 		},
@@ -23534,7 +24589,7 @@ QuestData.Quests = {
 	},
 	[93036] = {
 		["ID"] = 93036,
-		["FactionRestriction"] = "Horde",
+		["FactionRestriction"] = nil,
 		["Name"] = "Infiltrating the Cult",
 		["Zone"] = "Zephras Isle",
 		["Level"] = 8,
@@ -23568,6 +24623,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[93127] = {
+		["ID"] = 93127,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Summit Sentries",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 4950,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[93159] = {
 		["ID"] = 93159,
 		["FactionRestriction"] = "Horde",
@@ -23587,6 +24654,18 @@ QuestData.Quests = {
 		["Zone"] = "Zephras Isle",
 		["Level"] = 13,
 		["XP"] = 675,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93161] = {
+		["ID"] = 93161,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Ancient Hilt",
+		["Zone"] = "Zephras Isle",
+		["Level"] = 60,
+		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -23628,6 +24707,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[93197] = {
+		["ID"] = 93197,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Mending Communications",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 3100,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[93224] = {
 		["ID"] = 93224,
 		["FactionRestriction"] = "Alliance",
@@ -23635,6 +24726,18 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93269] = {
+		["ID"] = 93269,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Top of the Post",
+		["Zone"] = "Winterspring",
+		["Level"] = 58,
+		["XP"] = 625,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -23693,8 +24796,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Forlorn Gardens",
 		["Zone"] = "Shen'dralas",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 43,
+		["XP"] = 1800,
 		["PrereqQuests"] = {
 			93394
 		},
@@ -23706,8 +24809,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Meeting the Magister",
 		["Zone"] = "Shen'dralas",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 43,
+		["XP"] = 360,
 		["PrereqQuests"] = {
 			93016
 		},
@@ -23719,10 +24822,46 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Rot and Regret",
 		["Zone"] = "Shen'dralas",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 49,
+		["XP"] = 11100,
 		["PrereqQuests"] = {
 			93594
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93406] = {
+		["ID"] = 93406,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Unfrozen Deliveries",
+		["Zone"] = "Winterspring",
+		["Level"] = 56,
+		["XP"] = 4350,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93407] = {
+		["ID"] = 93407,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Thorn in the Paw",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 6600,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93422] = {
+		["ID"] = 93422,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Blackthorne Blackout",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 8300,
+		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
 		}
@@ -23746,6 +24885,18 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93444] = {
+		["ID"] = 93444,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Bait the Beast",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 8300,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -23775,6 +24926,30 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[93521] = {
+		["ID"] = 93521,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Challenger of the Gods",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 1650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93547] = {
+		["ID"] = 93547,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Thorny Solution",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 1650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[93552] = {
 		["ID"] = 93552,
 		["FactionRestriction"] = nil,
@@ -23782,6 +24957,30 @@ QuestData.Quests = {
 		["Zone"] = "Zephras Isle",
 		["Level"] = 4,
 		["XP"] = 360,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93567] = {
+		["ID"] = 93567,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Ends Meet",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 3100,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93584] = {
+		["ID"] = 93584,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Cult Closure",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 6600,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -23804,10 +25003,58 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Word of the Woods",
 		["Zone"] = "Shen'dralas",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 43,
+		["XP"] = 360,
 		["PrereqQuests"] = {
 			93341
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93601] = {
+		["ID"] = 93601,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Passing the Blame",
+		["Zone"] = "Shen'dralas",
+		["Level"] = 45,
+		["XP"] = 390,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93604] = {
+		["ID"] = 93604,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Agamaggan's Blood",
+		["Zone"] = "Shen'dralas",
+		["Level"] = 45,
+		["XP"] = 4900,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93615] = {
+		["ID"] = 93615,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Kits and Cats",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 57,
+		["XP"] = 4500,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93617] = {
+		["ID"] = 93617,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Prey and Predator",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 57,
+		["XP"] = 3000,
+		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
 		}
@@ -23944,6 +25191,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[93773] = {
+		["ID"] = 93773,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Pact",
+		["Zone"] = "Moonglade",
+		["Level"] = 58,
+		["XP"] = 3100,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[93786] = {
 		["ID"] = 93786,
 		["FactionRestriction"] = "Horde",
@@ -23992,6 +25251,54 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[93825] = {
+		["ID"] = 93825,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Barkbound Blessings",
+		["Zone"] = "Barkskin Burrow",
+		["Level"] = 57,
+		["XP"] = 6000,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93826] = {
+		["ID"] = 93826,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Deal Dread to Deadwood",
+		["Zone"] = "Barkskin Burrow",
+		["Level"] = 57,
+		["XP"] = 6000,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93827] = {
+		["ID"] = 93827,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Windswept Wards",
+		["Zone"] = "Barkskin Burrow",
+		["Level"] = 58,
+		["XP"] = 6200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93831] = {
+		["ID"] = 93831,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Sweetpaw Jam",
+		["Zone"] = "Barkskin Burrow",
+		["Level"] = 57,
+		["XP"] = 4500,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[93835] = {
 		["ID"] = 93835,
 		["FactionRestriction"] = "Alliance",
@@ -24011,6 +25318,18 @@ QuestData.Quests = {
 		["Zone"] = "Zephras Isle",
 		["Level"] = 12,
 		["XP"] = 460,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[93848] = {
+		["ID"] = 93848,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Work Well Done",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 6600,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -24042,7 +25361,7 @@ QuestData.Quests = {
 	},
 	[93948] = {
 		["ID"] = 93948,
-		["FactionRestriction"] = "Horde",
+		["FactionRestriction"] = nil,
 		["Name"] = "Deliver the Signet",
 		["Zone"] = "Zephras Isle",
 		["Level"] = 9,
@@ -24119,6 +25438,42 @@ QuestData.Quests = {
 		["Zone"] = "Zephras Isle",
 		["Level"] = 10,
 		["XP"] = 850,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[94373] = {
+		["ID"] = 94373,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Call of Earth",
+		["Zone"] = "Anvilmar",
+		["Level"] = 4,
+		["XP"] = 270,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[94374] = {
+		["ID"] = 94374,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Call of Earth",
+		["Zone"] = "Anvilmar",
+		["Level"] = 4,
+		["XP"] = 270,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[94375] = {
+		["ID"] = 94375,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Call of Earth",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 4,
+		["XP"] = 450,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -24301,6 +25656,18 @@ QuestData.Quests = {
 		["Zone"] = "Zephras Isle",
 		["Level"] = 12,
 		["XP"] = 460,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[94504] = {
+		["ID"] = 94504,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Barkskin Beginnings",
+		["Zone"] = "Barkskin Burrow",
+		["Level"] = 57,
+		["XP"] = 3000,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -24746,6 +26113,7 @@ QuestData.Quests = {
 		["Level"] = 41,
 		["XP"] = 3300,
 		["PrereqQuests"] = {
+			94973
 		},
 		["LinkedQuests"] = {
 		}
@@ -24759,6 +26127,55 @@ QuestData.Quests = {
 		["XP"] = 8200,
 		["PrereqQuests"] = {
 			94768
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[94980] = {
+		["ID"] = 94980,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Krol'dok Moulding",
+		["Zone"] = "Krol'dok Stronghold",
+		["Level"] = -1,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[94981] = {
+		["ID"] = 94981,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Key Ingredients",
+		["Zone"] = "Riverglades",
+		["Level"] = -1,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+			94980
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[95006] = {
+		["ID"] = 95006,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Stolen Power",
+		["Zone"] = "Moonglade",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[95026] = {
+		["ID"] = 95026,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Blight No More",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 6200,
+		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
 		}
@@ -25015,6 +26432,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[95213] = {
+		["ID"] = 95213,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Stolen Blasting Powder",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 10,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[95214] = {
 		["ID"] = 95214,
 		["FactionRestriction"] = "Alliance",
@@ -25036,6 +26465,18 @@ QuestData.Quests = {
 		["XP"] = 5450,
 		["PrereqQuests"] = {
 			451
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[95248] = {
+		["ID"] = 95248,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "To the Summit of Eternity",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 650,
+		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
 		}
@@ -25315,6 +26756,18 @@ QuestData.Quests = {
 		["Zone"] = "Tanaris",
 		["Level"] = 40,
 		["XP"] = 3150,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[95322] = {
+		["ID"] = 95322,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Get the Goods",
+		["Zone"] = "Stranglethorn Vale",
+		["Level"] = 40,
+		["XP"] = 0,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -25902,6 +27355,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[95793] = {
+		["ID"] = 95793,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Stemming the Demon Tide",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 6400,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[95805] = {
 		["ID"] = 95805,
 		["FactionRestriction"] = "Horde",
@@ -26082,12 +27547,24 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[96003] = {
+		["ID"] = 96003,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Drawing Down the Malevolent",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 6600,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[96010] = {
 		["ID"] = 96010,
 		["FactionRestriction"] = nil,
 		["Name"] = "Fragments of the Pylons",
 		["Zone"] = "Shen'dralas",
-		["Level"] = -1,
+		["Level"] = 41,
 		["XP"] = 0,
 		["PrereqQuests"] = {
 			92914
@@ -26100,10 +27577,22 @@ QuestData.Quests = {
 		["FactionRestriction"] = nil,
 		["Name"] = "Powering the Pylons",
 		["Zone"] = "Shen'dralas",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 43,
+		["XP"] = 3600,
 		["PrereqQuests"] = {
 			96010
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96025] = {
+		["ID"] = 96025,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "As the Crow Flies",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 650,
+		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
 		}
@@ -26115,6 +27604,30 @@ QuestData.Quests = {
 		["Zone"] = "Riverglades",
 		["Level"] = 41,
 		["XP"] = 2450,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96046] = {
+		["ID"] = 96046,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Camping 101: Mining",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 6,
+		["XP"] = 270,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96056] = {
+		["ID"] = 96056,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Camping 101: Skinning",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 6,
+		["XP"] = 270,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26336,6 +27849,30 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[96145] = {
+		["ID"] = 96145,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Past Wing and Claw",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96209] = {
+		["ID"] = 96209,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Ancient, Orokai",
+		["Zone"] = "Moonglade",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[96222] = {
 		["ID"] = 96222,
 		["FactionRestriction"] = nil,
@@ -26355,6 +27892,18 @@ QuestData.Quests = {
 		["Zone"] = "Mulgore",
 		["Level"] = 29,
 		["XP"] = 2350,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96252] = {
+		["ID"] = 96252,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Tarnished Treasures",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 3100,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26432,6 +27981,42 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[96296] = {
+		["ID"] = 96296,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Fetid Corruption",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 4650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96301] = {
+		["ID"] = 96301,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Power Wash",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 1650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96303] = {
+		["ID"] = 96303,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Memory Mist",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 3300,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[96321] = {
 		["ID"] = 96321,
 		["FactionRestriction"] = "Horde",
@@ -26439,6 +28024,18 @@ QuestData.Quests = {
 		["Zone"] = "Orgrimmar",
 		["Level"] = 58,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96322] = {
+		["ID"] = 96322,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Revenge Now Bitter",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 7750,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26525,8 +28122,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Underground Map",
 		["Zone"] = "Dun Morogh",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 15,
+		["XP"] = 1050,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26549,8 +28146,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Old Ironforge Incursion",
 		["Zone"] = "Dun Morogh",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 16,
+		["XP"] = 3200,
 		["PrereqQuests"] = {
 			96391
 		},
@@ -26562,8 +28159,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Restless Dead",
 		["Zone"] = "Ironforge",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 15,
+		["XP"] = 2300,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26574,8 +28171,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "An Ancient Grudge",
 		["Zone"] = "The Hall of Thanes",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 15,
+		["XP"] = 2300,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26586,8 +28183,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Important Heirlooms",
 		["Zone"] = "Ironforge",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 15,
+		["XP"] = 2950,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26600,6 +28197,54 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96435] = {
+		["ID"] = 96435,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Fitting End",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96550] = {
+		["ID"] = 96550,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Battle Recall",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 1550,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96558] = {
+		["ID"] = 96558,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Soldier's Solace",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 8300,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96561] = {
+		["ID"] = 96561,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Last Wishes",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 3300,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26653,6 +28298,42 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[96608] = {
+		["ID"] = 96608,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "The Great Outdoors",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 6,
+		["XP"] = 410,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96616] = {
+		["ID"] = 96616,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Herbs for the Bruised and Weary",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 57,
+		["XP"] = 4500,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96622] = {
+		["ID"] = 96622,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Rest Without Pain",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 57,
+		["XP"] = 600,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[96626] = {
 		["ID"] = 96626,
 		["FactionRestriction"] = "Alliance",
@@ -26672,6 +28353,30 @@ QuestData.Quests = {
 		["Zone"] = "Elwynn Forest",
 		["Level"] = 6,
 		["XP"] = 410,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96628] = {
+		["ID"] = 96628,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "The Adventurer",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 6,
+		["XP"] = 410,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96629] = {
+		["ID"] = 96629,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Camping 101: Cooking",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 6,
+		["XP"] = 270,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -26989,6 +28694,126 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[96930] = {
+		["ID"] = 96930,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Capricious Corvid",
+		["Zone"] = "Hermit's Abode",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96931] = {
+		["ID"] = 96931,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Heading Up the Mountain",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96939] = {
+		["ID"] = 96939,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The Balance of Life and Death",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96957] = {
+		["ID"] = 96957,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Bone Sweet Bone",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 4650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96959] = {
+		["ID"] = 96959,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Blademaster's Bonfires",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 3200,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96964] = {
+		["ID"] = 96964,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "A Clever Creature",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 650,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96971] = {
+		["ID"] = 96971,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "To Outfox a Demon",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 4800,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96978] = {
+		["ID"] = 96978,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Violent Venison",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 57,
+		["XP"] = 600,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96979] = {
+		["ID"] = 96979,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Sacred Refreshment",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 57,
+		["XP"] = 1500,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96983] = {
+		["ID"] = 96983,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Yashiro's Windwalk",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 8300,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[96984] = {
 		["ID"] = 96984,
 		["FactionRestriction"] = "Horde",
@@ -27038,6 +28863,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[96991] = {
+		["ID"] = 96991,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Trail Assist",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 4800,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[96996] = {
 		["ID"] = 96996,
 		["FactionRestriction"] = "Horde",
@@ -27056,7 +28893,19 @@ QuestData.Quests = {
 		["Name"] = "Tribal Colors",
 		["Zone"] = "Azshara",
 		["Level"] = 58,
-		["XP"] = 0,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[96999] = {
+		["ID"] = 96999,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Wrap Return",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 58,
+		["XP"] = 6200,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -27105,6 +28954,30 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[97009] = {
+		["ID"] = 97009,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Maerion's Misery",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 6400,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[97010] = {
+		["ID"] = 97010,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Blind Vengeance",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 59,
+		["XP"] = 3200,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -27306,9 +29179,9 @@ QuestData.Quests = {
 		["ID"] = 97277,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Grund and Gozwin",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Anvilmar",
+		["Level"] = 6,
+		["XP"] = 410,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -27638,6 +29511,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[97540] = {
+		["ID"] = 97540,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Oasis",
+		["Zone"] = "Tanaris",
+		["Level"] = 50,
+		["XP"] = 3550,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[97558] = {
 		["ID"] = 97558,
 		["FactionRestriction"] = "Horde",
@@ -27830,6 +29715,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[97932] = {
+		["ID"] = 97932,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Camping 101: Fishing",
+		["Zone"] = "Mulgore",
+		["Level"] = 6,
+		["XP"] = 270,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[97933] = {
 		["ID"] = 97933,
 		["FactionRestriction"] = "Horde",
@@ -27882,7 +29779,7 @@ QuestData.Quests = {
 		["ID"] = 97948,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Camping 101: Mining",
-		["Zone"] = nil,
+		["Zone"] = "Teldrassil",
 		["Level"] = 6,
 		["XP"] = 270,
 		["PrereqQuests"] = {
@@ -28542,9 +30439,21 @@ QuestData.Quests = {
 		["ID"] = 98321,
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "Flintfire's Shipment",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Dun Morogh",
+		["Level"] = 7,
+		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[98322] = {
+		["ID"] = 98322,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Secure the Mountain",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 8,
+		["XP"] = 70,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -28687,8 +30596,8 @@ QuestData.Quests = {
 		["FactionRestriction"] = "Alliance",
 		["Name"] = "The Treaty of Understanding",
 		["Zone"] = "The Hall of Thanes",
-		["Level"] = -1,
-		["XP"] = 0,
+		["Level"] = 16,
+		["XP"] = 2550,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -28698,9 +30607,9 @@ QuestData.Quests = {
 		["ID"] = 98424,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Fizsprocket's Notes",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Mulgore",
+		["Level"] = 10,
+		["XP"] = 850,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -28710,9 +30619,9 @@ QuestData.Quests = {
 		["ID"] = 98427,
 		["FactionRestriction"] = "Horde",
 		["Name"] = "Ceasing Operations",
-		["Zone"] = nil,
-		["Level"] = -1,
-		["XP"] = 0,
+		["Zone"] = "Mulgore",
+		["Level"] = 12,
+		["XP"] = 1150,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -28725,6 +30634,18 @@ QuestData.Quests = {
 		["Zone"] = nil,
 		["Level"] = -1,
 		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[98435] = {
+		["ID"] = 98435,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Thunderhorn's Report",
+		["Zone"] = "Mulgore",
+		["Level"] = 10,
+		["XP"] = 85,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -28761,6 +30682,18 @@ QuestData.Quests = {
 		["Zone"] = "Zephras Isle",
 		["Level"] = 11,
 		["XP"] = 875,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[98581] = {
+		["ID"] = 98581,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Archaic Rune",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 1,
+		["XP"] = 40,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -28917,6 +30850,18 @@ QuestData.Quests = {
 		["Zone"] = "Mulgore",
 		["Level"] = 9,
 		["XP"] = 80,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[99082] = {
+		["ID"] = 99082,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "The High Chieftain",
+		["Zone"] = "Mulgore",
+		["Level"] = 11,
+		["XP"] = 90,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {
@@ -29115,6 +31060,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[99158] = {
+		["ID"] = 99158,
+		["FactionRestriction"] = "Alliance",
+		["Name"] = "Dawn in the Mountains",
+		["Zone"] = "Dun Morogh",
+		["Level"] = 8,
+		["XP"] = 70,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[99159] = {
 		["ID"] = 99159,
 		["FactionRestriction"] = "Alliance",
@@ -29151,6 +31108,18 @@ QuestData.Quests = {
 		["LinkedQuests"] = {
 		}
 	},
+	[99203] = {
+		["ID"] = 99203,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Swift as the Wind",
+		["Zone"] = "Zephras Isle",
+		["Level"] = 60,
+		["XP"] = 0,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
 	[99411] = {
 		["ID"] = 99411,
 		["FactionRestriction"] = "Horde",
@@ -29158,6 +31127,18 @@ QuestData.Quests = {
 		["Zone"] = "Mulgore",
 		["Level"] = 7,
 		["XP"] = 625,
+		["PrereqQuests"] = {
+		},
+		["LinkedQuests"] = {
+		}
+	},
+	[99670] = {
+		["ID"] = 99670,
+		["FactionRestriction"] = "Horde",
+		["Name"] = "Return to Jereman",
+		["Zone"] = "Mount Hyjal",
+		["Level"] = 60,
+		["XP"] = 650,
 		["PrereqQuests"] = {
 		},
 		["LinkedQuests"] = {

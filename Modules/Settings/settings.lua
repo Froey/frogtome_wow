@@ -150,6 +150,16 @@ Settings.CharSettingFlags[Settings.SHOW_ZONES_PAGE] = true
 Settings.ReloadFlags[Settings.SHOW_ZONES_PAGE] = true
 Settings.Defaults[Settings.SHOW_ZONES_PAGE] = true
 
+Settings.ZONES_PAGE_SHOW_COMPLETED_ZONES = "ZonesPageShowCompletedZones"
+Settings.CharSettingFlags[Settings.ZONES_PAGE_SHOW_COMPLETED_ZONES] = true
+Settings.ReloadFlags[Settings.ZONES_PAGE_SHOW_COMPLETED_ZONES] = false
+Settings.Defaults[Settings.ZONES_PAGE_SHOW_COMPLETED_ZONES] = true
+
+Settings.ZONES_PAGE_SHOW_QUEST_COMPLETION_COUNT = "ZonesPageShowQuestCompletionCount"
+Settings.CharSettingFlags[Settings.ZONES_PAGE_SHOW_QUEST_COMPLETION_COUNT] = false
+Settings.ReloadFlags[Settings.ZONES_PAGE_SHOW_QUEST_COMPLETION_COUNT] = false
+Settings.Defaults[Settings.ZONES_PAGE_SHOW_QUEST_COMPLETION_COUNT] = false
+
 -- Interface Settings - Dungeons Page
 
 Settings.SHOW_DUNGEONS_PAGE = "ShowDungeonsPage"
@@ -176,6 +186,11 @@ Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS = "DungeonsPageAlwaysShow
 Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS] = true
 Settings.ReloadFlags[Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS] = false
 Settings.Defaults[Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS] = false
+
+Settings.DUNGEONS_PAGE_SHOW_ATTUNEMENT_COUNT = "DungeonsPageShowAttunementCount"
+Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_ATTUNEMENT_COUNT] = false
+Settings.ReloadFlags[Settings.DUNGEONS_PAGE_SHOW_ATTUNEMENT_COUNT] = false
+Settings.Defaults[Settings.DUNGEONS_PAGE_SHOW_ATTUNEMENT_COUNT] = true
 
 Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT = "DungeonsPageShowPreQuestCount"
 Settings.CharSettingFlags[Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT] = false
@@ -518,6 +533,22 @@ function Settings:SetShowingZonesPage(value, listener)
 	Settings:Set(Settings.SHOW_ZONES_PAGE, value, listener)
 end
 
+function Settings:IsShowingCompletedZonesInZonesPage()
+	return Settings:Get(Settings.ZONES_PAGE_SHOW_COMPLETED_ZONES)
+end
+
+function Settings:SetShowingCompletedZonesInZonesPage(value, listener)
+	Settings:Set(Settings.ZONES_PAGE_SHOW_COMPLETED_ZONES, value, listener)
+end
+
+function Settings:IsShowingQuestCompletionCountInZonesPage()
+	return Settings:Get(Settings.ZONES_PAGE_SHOW_QUEST_COMPLETION_COUNT)
+end
+
+function Settings:SetShowingQuestCompletionCountInZonesPage(value, listener)
+	Settings:Set(Settings.ZONES_PAGE_SHOW_QUEST_COMPLETION_COUNT, value, listener)
+end
+
 -- Dungeons Page
 
 function Settings:IsShowingDungeonsPage()
@@ -558,6 +589,14 @@ end
 
 function Settings:SetAlwaysShowingAttunementDungeonsInDungeonsPage(value, listener)
 	Settings:Set(Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS, value, listener)
+end
+
+function Settings:IsShowingAttunementCountInDungeonsPage()
+	return Settings:Get(Settings.DUNGEONS_PAGE_SHOW_ATTUNEMENT_COUNT)
+end
+
+function Settings:SetShowingAttunementCountInDungeonsPage(value, listener)
+	Settings:Set(Settings.DUNGEONS_PAGE_SHOW_ATTUNEMENT_COUNT, value, listener)
 end
 
 function Settings:IsShowingPrequestCountInDungeonsPage()

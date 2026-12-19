@@ -268,6 +268,7 @@ function SettingsPage:BuildExpandedFrameView(page)
 	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_COMPLETED_DUNGEONS", rowIndex, y)
 	rowIndex, y = SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS, "SETTINGS_PAGE_DUNGEONPAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS", rowIndex, y)
 	
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_ATTUNEMENT_COUNT, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_ATTUNEMENT_COUNT", rowIndex, y)
 	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_PRE_QUEST_COUNT", rowIndex, y)
 	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_QUEST_TO_BRING_COUNT, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_QUEST_TO_BRING_COUNT", rowIndex, y)
 	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_QUEST_COMPLETION_COUNT", rowIndex, y)

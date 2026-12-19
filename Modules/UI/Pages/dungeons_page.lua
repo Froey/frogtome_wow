@@ -17,6 +17,7 @@ local QuestData = Frogtome.Data.QuestData
 local QuestLog = Frogtome.Features.QuestLog
 local Settings = Frogtome.Settings.Settings
 local State = Frogtome.Features.State
+local Strings = Frogtome.UI.Strings
 local UI = Frogtome.UI.UI
 local UIConfig = Frogtome.UI.UIConfig
 local Utils = Frogtome.Root.Utils
@@ -103,6 +104,92 @@ function DungeonsPage:CreateLevelRangeString(minLevel, maxLevel)
 	end
 end
 
+function DungeonsPage:CreateDungeonAttunementCompletionString(dungeon)
+	local attunements = Dungeon:GetDungeonAttunementsForFaction(dungeon)
+	
+	if #attunements == 0 then
+		return "None", UIConfig.GLOBAL_POSITIVE_VALUE_COLOR
+	end
+	
+	local completedAttunements = 0
+	for _, attunement in ipairs(attunements) do
+		if Inventory:HasItem(attunement.ID) then
+			completedAttunements = completedAttunements + 1
+		end
+	end
+	
+	local color = UIConfig.GLOBAL_DATA_TEXT_COLOR
+	if completedAttunements == #attunements then
+		color = UIConfig.GLOBAL_POSITIVE_VALUE_COLOR
+	end
+	
+	if Settings:IsShowingAttunementCountInDungeonsPage() then
+		return tostring(completedAttunements) .. " / " .. tostring(#attunements), color
+	else
+		return Utils:PercentageString(completedAttunements, #attunements, 0), color
+	end
+end
+
+function DungeonsPage:CreateDungeonAttunementCompletionTooltip(dungeon)
+	if not dungeon then
+		return {
+			{
+				["Text"] = "",
+				["Color"] = UIConfig.GLOBAL_DISABLED_DATA_TEXT_COLOR
+			}
+		}
+	end
+	
+	local attunements = Dungeon:GetDungeonAttunementsForFaction(dungeon)
+	if #attunements == 0 then
+		return {
+			{
+				["Text"] = Strings:Get("QUESTING_PAGE_DUNGEON_QUEST_TOOLTIP_NO_ATTUNEMENTS") .. " " .. dungeon.Name .. ".",
+				["Color"] = UIConfig.GLOBAL_DISABLED_DATA_TEXT_COLOR
+			}
+		}
+	end
+	
+	local lines = {}
+	
+	local headerLine = {}
+	headerLine.Text = Strings:Get("QUESTING_PAGE_DUNGEON_QUEST_TOOLTIP_NO_ATTUNEMENTS") .. " " .. dungeon.Name .. ":"
+	headerLine.Color = UIConfig.GLOBAL_DATA_TEXT_COLOR
+	table.insert(lines, headerLine)
+	
+	local bufferLine = {}
+	bufferLine.Text = " "
+	bufferLine.Color = UIConfig.QUEST_PAGE_ITEM_LABEL_COLOR
+	table.insert(lines, bufferLine)
+	
+	-- Sort by level and, within each level, alphabetically
+	local attunementsForTooltip = {}
+	for _, attunement in ipairs(attunements) do
+		table.insert(attunementsForTooltip, attunement)
+	end
+	table.sort(attunementsForTooltip, function(a1, a2) return a1.Name:lower() < a2.Name:lower() end)
+	
+	for _, attunement in ipairs(attunementsForTooltip) do
+		local lineColor = UIConfig.GLOBAL_DATA_TEXT_COLOR
+		if Inventory:IsItemOnPerson(attunement.ID) then
+			lineColor = UIConfig.GLOBAL_QUEST_COMPLETED_COLOR
+		elseif Inventory:IsItemInBank(attunement.ID) then
+			lineColor = UIConfig.GLOBAL_QUEST_AVAILABLE_COLOR
+		else
+			lineColor = UIConfig.GLOBAL_QUEST_LOCKED_COLOR
+		end
+		
+		local text = "- " .. attunement.Name
+		
+		local line = {}
+		line.Text = text
+		line.Color = lineColor
+		table.insert(lines, line)
+	end
+	
+	return lines
+end
+
 function DungeonsPage:CreateDungeonPreQuestCompletionString(dungeon)
 	local preQuests = Dungeon:GetDungeonPreQuestsForFaction(dungeon)
 	
@@ -182,8 +269,6 @@ function DungeonsPage:CreateDungeonPreQuestCompletionTooltip(dungeon)
 		local lineColor = UIConfig.GLOBAL_DATA_TEXT_COLOR
 		if Quest:HasCompletedQuest(quest.ID, true) then
 			lineColor = UIConfig.GLOBAL_QUEST_COMPLETED_COLOR
-		elseif Quest:CanTurnInQuest(quest.ID, true) then
-			lineColor = UIConfig.GLOBAL_QUEST_READY_COLOR
 		elseif QuestLog:IsOnQuest(quest.ID, true) then
 			lineColor = UIConfig.GLOBAL_QUEST_IN_PROGRESS_COLOR
 		elseif Quest:HasCompletedPrerequisiteQuests(quest.ID) then
@@ -289,7 +374,7 @@ function DungeonsPage:CreateDungeonQuestsToBringTooltip(dungeon)
 	for _, quest in ipairs(questsForTooltip) do
 		local lineColor = UIConfig.GLOBAL_DATA_TEXT_COLOR
 		if Quest:HasCompletedQuest(quest.ID, true) then
-			lineColor = UIConfig.GLOBAL_QUEST_IRRELEVANT_COLOR
+			lineColor = UIConfig.GLOBAL_QUEST_COMPLETED_COLOR
 		elseif QuestLog:IsOnQuest(quest.ID, true) then
 			lineColor = UIConfig.GLOBAL_QUEST_IN_PROGRESS_COLOR
 		elseif Quest:HasCompletedPrerequisiteQuests(quest.ID) then
@@ -403,8 +488,6 @@ function DungeonsPage:CreateDungeonQuestCompletionTooltip(dungeon)
 		local lineColor = UIConfig.GLOBAL_DATA_TEXT_COLOR
 		if Quest:HasCompletedQuest(quest.ID, true) then
 			lineColor = UIConfig.GLOBAL_QUEST_COMPLETED_COLOR
-		elseif Quest:CanTurnInQuest(quest.ID, true) then
-			lineColor = UIConfig.GLOBAL_QUEST_READY_COLOR
 		elseif QuestLog:IsOnQuest(quest.ID, true) then
 			lineColor = UIConfig.GLOBAL_QUEST_IN_PROGRESS_COLOR
 		elseif Quest:HasCompletedPrerequisiteQuests(quest.ID) then
@@ -631,6 +714,10 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 		UI:ApplyTextWidgetFont(DungeonsPage.Page.ExpandedFrameView.DungeonLevelLabel, levelColor)
 		
 		DungeonsPage.Page.ExpandedFrameView.DungeonNameLabel:SetText(selectedDungeon.Name)
+		
+		local attunementText, attunementTextColor = DungeonsPage:CreateDungeonAttunementCompletionString(selectedDungeon)
+		DungeonsPage.Page.ExpandedFrameView.DungeonAttunementCompletionLabel:SetText(attunementText)
+		UI:ApplyTextWidgetFont(DungeonsPage.Page.ExpandedFrameView.DungeonAttunementCompletionLabel, attunementTextColor)
 		
 		local prequestText, prequestColor = DungeonsPage:CreateDungeonPreQuestCompletionString(selectedDungeon)
 		DungeonsPage.Page.ExpandedFrameView.DungeonPrequestCompletionLabel:SetText(prequestText)
@@ -1030,14 +1117,29 @@ function DungeonsPage:BuildExpandedFrameView(page)
 		DungeonsPage:UpdateDisplay()
 	end, 16)
 	
-	UI:CreateText(view, "Prequesting", "TOP", "TOP", -200, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
-	view.DungeonPrequestCompletionLabel = UI:CreateText(view, "", "TOP", "TOP", -200, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:CreateText(view, "Attunement", "TOP", "TOP", -220, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	view.DungeonAttunementCompletionLabel = UI:CreateText(view, "", "TOP", "TOP", -220, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:ApplyMultiLineTooltipToWidget(view.DungeonAttunementCompletionLabel, "ANCHOR_RIGHT", function()
+		return DungeonsPage:CreateDungeonAttunementCompletionTooltip(DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex])
+	end)
 	
-	UI:CreateText(view, "To Bring", "TOP", "TOP", -65, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
-	view.DungeonQuestsToBringLabel = UI:CreateText(view, "", "TOP", "TOP", -60, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:CreateText(view, "Prequesting", "TOP", "TOP", -110, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	view.DungeonPrequestCompletionLabel = UI:CreateText(view, "", "TOP", "TOP", -110, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:ApplyMultiLineTooltipToWidget(view.DungeonPrequestCompletionLabel, "ANCHOR_RIGHT", function()
+		return DungeonsPage:CreateDungeonPreQuestCompletionTooltip(DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex])
+	end)
 	
-	UI:CreateText(view, "Completion", "TOP", "TOP", 70, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
-	view.DungeonQuestCompletionLabel = UI:CreateText(view, "", "TOP", "TOP", 75, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:CreateText(view, "To Bring", "TOP", "TOP", -10, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	view.DungeonQuestsToBringLabel = UI:CreateText(view, "", "TOP", "TOP", -10, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:ApplyMultiLineTooltipToWidget(view.DungeonQuestsToBringLabel, "ANCHOR_RIGHT", function()
+		return DungeonsPage:CreateDungeonQuestsToBringTooltip(DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex])
+	end)
+	
+	UI:CreateText(view, "Completion", "TOP", "TOP", 90, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	view.DungeonQuestCompletionLabel = UI:CreateText(view, "", "TOP", "TOP", 90, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:ApplyMultiLineTooltipToWidget(view.DungeonQuestCompletionLabel, "ANCHOR_RIGHT", function()
+		return DungeonsPage:CreateDungeonQuestCompletionTooltip(DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex])
+	end)
 	
 	local dungeonHeaderBackground = view:CreateTexture(nil, "BACKGROUND")
 	dungeonHeaderBackground:SetSize(UIConfig.MAIN_FRAME_CONTENT_WIDTH - 10, 70)

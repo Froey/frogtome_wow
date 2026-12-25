@@ -251,7 +251,37 @@ function ZonesPage:UpdateExpandedFrameView()
 end
 
 function ZonesPage:UpdateCondensedFrameView()
-	-- TODO
+	local zones
+	if Settings:IsShowingCompletedZonesInZonesPage() then
+		zones = Zone:GetZonesForFaction()
+	else
+		zones = Zone:GetIncompleteZonesForFaction()
+	end
+	
+	if #zones > 0 then
+		local zone = zones[1]
+		
+		local zoneLevelRangeText, zoneLevelRangeColor = ZonesPage:CreateLevelRangeString(zone.MinLevel, zone.MaxLevel)
+		ZonesPage.Page.CondensedFrameView.ZoneLevelRange:SetText(zoneLevelRangeText)
+		UI:ApplyTextWidgetFont(ZonesPage.Page.CondensedFrameView.ZoneLevelRange, zoneLevelRangeColor)
+		
+		local zoneColor = ZonesPage:CreateTerritoryColor(zone.Territory)
+		ZonesPage.Page.CondensedFrameView.ZoneName:SetText(zone.Name)
+		UI:ApplyTextWidgetFont(ZonesPage.Page.CondensedFrameView.ZoneName, zoneColor)
+		
+		local zoneQuestCompletionText, zoneQuestCompletionColor = ZonesPage:CreateZoneQuestCompletionString(zone)
+		ZonesPage.Page.CondensedFrameView.ZoneQuestCompletion:SetText(zoneQuestCompletionText)
+		UI:ApplyTextWidgetFont(ZonesPage.Page.CondensedFrameView.ZoneQuestCompletion, zoneQuestCompletionColor)
+		
+		local zoneQuestXpText, zoneQuestXpColor = ZonesPage:CreateZoneQuestXpString(zone)
+		ZonesPage.Page.CondensedFrameView.ZoneQuestXP:SetText(zoneQuestXpText)
+		UI:ApplyTextWidgetFont(ZonesPage.Page.CondensedFrameView.ZoneQuestXP, zoneQuestXpColor)
+	else
+		ZonesPage.Page.CondensedFrameView.ZoneLevelRange:SetText("")
+		ZonesPage.Page.CondensedFrameView.ZoneName:SetText("")
+		ZonesPage.Page.CondensedFrameView.ZoneQuestCompletion:SetText("")
+		ZonesPage.Page.CondensedFrameView.ZoneQuestXP:SetText("")
+	end
 end
 
 function ZonesPage:UpdateDisplay(force)
@@ -344,10 +374,6 @@ function ZonesPage:BuildExpandedFrameView(page)
 			y = y - UIConfig.QUESTING_PAGE_DATA_FONT_SIZE - UIConfig.QUESTING_PAGE_LINE_BUFFER
 		end
 	end
-	y = y - UIConfig.QUESTING_PAGE_DATA_FONT_SIZE - UIConfig.QUESTING_PAGE_LINE_SECTION_END_SPACING
-	
-	local widget
-	-- TODO
 	
 	return view
 end
@@ -355,10 +381,43 @@ end
 function ZonesPage:BuildCondensedFrameView(page)
 	local view = UI:CreateCondensedView(page)
 	
-	-- Content
+	local y = UIConfig.QUESTING_PAGE_TABLE_START_OFFSET_Y
 	
-	local widget
-	-- TODO
+	-- Zone Table
+	
+	local zoneTableParams = UI:CreateTableParameters("TOPLEFT")
+	UI:SetTableColumnParameters(zoneTableParams, 1, UIConfig.QUESTING_PAGE_ZONE_TABLE_COLUMN_1_X, "TOPLEFT", nil)
+	UI:SetTableColumnParameters(zoneTableParams, 2, UIConfig.QUESTING_PAGE_ZONE_TABLE_COLUMN_2_X, "TOP", nil)
+	UI:SetTableColumnParameters(zoneTableParams, 3, UIConfig.QUESTING_PAGE_ZONE_TABLE_COLUMN_3_X, "TOP", nil)
+	UI:SetTableColumnParameters(zoneTableParams, 4, UIConfig.QUESTING_PAGE_ZONE_TABLE_COLUMN_4_X, "TOPLEFT", nil)
+	UI:SetTableColumnParameters(zoneTableParams, 5, UIConfig.QUESTING_PAGE_ZONE_TABLE_COLUMN_5_X, "TOP", nil)
+	UI:SetTableColumnParameters(zoneTableParams, 6, UIConfig.QUESTING_PAGE_ZONE_TABLE_COLUMN_6_X, "TOP", nil)
+	
+	UI:SetTableRowParameters(zoneTableParams, 1, y, nil, UIConfig.QUESTING_PAGE_SECTION_FONT_SIZE)
+	UI:CreateTableText(zoneTableParams, view, Strings:Get("QUESTING_PAGE_ZONE_SECTION"), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, 1) -- TODO: Remove WIP when less WIP
+	y = y - UIConfig.QUESTING_PAGE_SECTION_FONT_SIZE - UIConfig.QUESTING_PAGE_LINE_SECTION_START_SPACING
+	
+	UI:SetTableRowParameters(zoneTableParams, 2, y, nil, UIConfig.QUESTING_PAGE_COLUMN_HEADER_FONT_SIZE)
+	UI:CreateTableText(zoneTableParams, view, Strings:Get("QUESTING_PAGE_ZONE_LEVEL_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 2, 2)
+	UI:CreateTableText(zoneTableParams, view, Strings:Get("QUESTING_PAGE_ZONE_NAME_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, 2)
+	UI:CreateTableText(zoneTableParams, view, Strings:Get("QUESTING_PAGE_ZONE_PROGRESS_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, 2)
+	UI:CreateTableText(zoneTableParams, view, Strings:Get("QUESTING_PAGE_ZONE_XP_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 6, 2)
+	y = y - UIConfig.QUESTING_PAGE_COLUMN_HEADER_FONT_SIZE - UIConfig.QUESTING_PAGE_LINE_BUFFER
+	
+	view.ZoneLevelRange = UI:CreateTableText(zoneTableParams, view, "", UIConfig.GLOBAL_DATA_TEXT_COLOR, 2, rowIndex)
+	view.ZoneName = UI:CreateTableText(zoneTableParams, view, "", UIConfig.GLOBAL_DATA_TEXT_COLOR, 4, rowIndex)
+	view.ZoneQuestCompletion = UI:CreateTableText(zoneTableParams, view, "", UIConfig.GLOBAL_DATA_TEXT_COLOR, 5, rowIndex)
+	UI:ApplyMultiLineTooltipToWidget(page.ZoneQuestCompletion, "ANCHOR_RIGHT", function()
+		local zones
+		if Settings:IsShowingCompletedZonesInZonesPage() then
+			zones = Zone:GetZonesForFaction()
+		else
+			zones = Zone:GetIncompleteZonesForFaction()
+		end
+		
+		return ZonesPage:CreateZoneQuestCompletionTooltip(zones[zoneRow.ZoneIndex])
+	end)
+	view.ZoneQuestXP = UI:CreateTableText(zoneTableParams, view, "", UIConfig.GLOBAL_DATA_TEXT_COLOR, 6, rowIndex)
 	
 	return view
 end

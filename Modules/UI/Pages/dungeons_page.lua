@@ -1058,7 +1058,64 @@ function DungeonsPage:UpdateExpandedFrameView(forceDungeonUpdate)
 end
 
 function DungeonsPage:UpdateCondensedFrameView(forceDungeonUpdate)
-	-- TODO
+	local showLowDungeonsSetting = Settings:IsShowingLowDungeonsInDungeonsPage()
+	local showHighDungeonsSetting = Settings:IsShowingHighDungeonsInDungeonsPage()
+	local showCompletedDungeonsSetting = Settings:IsShowingCompletedDungeonsInDungeonsPage()
+	local alwaysShowAttunementDungeonsSetting = Settings:IsAlwaysShowingAttunementDungeonsInDungeonsPage()
+	
+	local mismatchedDungeonSettings = false
+	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.CondensedFrameView.ShowLowDungeonsSetting == showLowDungeonsSetting)
+	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.CondensedFrameView.ShowHighDungeonsSetting == showHighDungeonsSetting)
+	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.CondensedFrameView.ShowCompletedDungeonsSetting == showCompletedDungeonsSetting)
+	mismatchedDungeonSettings = mismatchedDungeonSettings or not (DungeonsPage.Page.CondensedFrameView.AlwaysShowAttunementDungeonsSetting == alwaysShowAttunementDungeonsSetting)
+	
+	DungeonsPage.Page.CondensedFrameView.ShowLowDungeonsSetting = showLowDungeonsSetting
+	DungeonsPage.Page.CondensedFrameView.ShowHighDungeonsSetting = showHighDungeonsSetting
+	DungeonsPage.Page.CondensedFrameView.ShowCompletedDungeonsSetting = showCompletedDungeonsSetting
+	DungeonsPage.Page.CondensedFrameView.AlwaysShowAttunementDungeonsSetting = alwaysShowAttunementDungeonsSetting
+	
+	if mismatchedDungeonSettings then
+		DungeonsPage.Dungeons = DungeonsPage:GetDungeonsToDisplay()
+	end
+	
+	local selectedDungeon = nil
+	if #DungeonsPage.Dungeons > 0 then
+		-- TODO: Find something better
+		if DungeonsPage.SelectedDungeonIndex > #DungeonsPage.Dungeons then
+			DungeonsPage.SelectedDungeonIndex = 1
+		end
+		
+		selectedDungeon = DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex]
+	end
+	
+	if selectedDungeon then
+		local levelText, levelColor = DungeonsPage:CreateLevelRangeString(selectedDungeon.MinLevel, selectedDungeon.MaxLevel)
+		DungeonsPage.Page.CondensedFrameView.DungeonLevelLabel:SetText("(" .. levelText .. ")")
+		UI:ApplyTextWidgetFont(DungeonsPage.Page.CondensedFrameView.DungeonLevelLabel, levelColor)
+		
+		DungeonsPage.Page.CondensedFrameView.DungeonNameLabel:SetText(selectedDungeon.Name)
+		
+		local attunementText, attunementTextColor = DungeonsPage:CreateDungeonAttunementCompletionString(selectedDungeon)
+		DungeonsPage.Page.CondensedFrameView.DungeonAttunementCompletionLabel:SetText(attunementText)
+		UI:ApplyTextWidgetFont(DungeonsPage.Page.CondensedFrameView.DungeonAttunementCompletionLabel, attunementTextColor)
+		
+		local prequestText, prequestColor = DungeonsPage:CreateDungeonPreQuestCompletionString(selectedDungeon)
+		DungeonsPage.Page.CondensedFrameView.DungeonPrequestCompletionLabel:SetText(prequestText)
+		UI:ApplyTextWidgetFont(DungeonsPage.Page.CondensedFrameView.DungeonPrequestCompletionLabel, prequestColor)
+		
+		local questsToBringText, questsToBringColor = DungeonsPage:CreateDungeonQuestsToBringString(selectedDungeon)
+		DungeonsPage.Page.CondensedFrameView.DungeonQuestsToBringLabel:SetText(questsToBringText)
+		UI:ApplyTextWidgetFont(DungeonsPage.Page.CondensedFrameView.DungeonQuestsToBringLabel, questsToBringColor)
+		
+		local completionText, completionColor = DungeonsPage:CreateDungeonQuestCompletionString(selectedDungeon)
+		DungeonsPage.Page.CondensedFrameView.DungeonQuestCompletionLabel:SetText(completionText)
+		UI:ApplyTextWidgetFont(DungeonsPage.Page.CondensedFrameView.DungeonQuestCompletionLabel, completionColor)
+	else
+		DungeonsPage.Page.CondensedFrameView.DungeonNameLabel:SetText("(No Dungeons)")
+	end
+	
+	DungeonsPage.Page.CondensedFrameView.PreviousDungeonButton:SetEnabled(DungeonsPage.SelectedDungeonIndex > 1 and #DungeonsPage.Dungeons > 0)
+	DungeonsPage.Page.CondensedFrameView.NextDungeonButton:SetEnabled(DungeonsPage.SelectedDungeonIndex < #DungeonsPage.Dungeons and #DungeonsPage.Dungeons > 0)
 end
 
 function DungeonsPage:UpdateDisplay(force)
@@ -1184,10 +1241,51 @@ end
 function DungeonsPage:BuildCondensedFrameView(page)
 	local view = UI:CreateCondensedView(page)
 	
-	-- Content
+	view.DungeonLevelLabel = UI:CreateText(view, "", "TOP", "TOP", -230, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y, UIConfig.GLOBAL_SECTION_TEXT_COLOR, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_FONT_SIZE)
+	view.DungeonNameLabel = UI:CreateText(view, "", "TOPLEFT", "TOPLEFT", 100, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y, UIConfig.GLOBAL_SECTION_TEXT_COLOR, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_FONT_SIZE)
 	
-	local widget
-	-- TODO
+	view.PreviousDungeonButton = UI:CreateButton(view, "Prev", 60, 30, "TOPRIGHT", "TOPRIGHT", -70, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 12, function()
+		local minDungeonIndex = 1
+		DungeonsPage.SelectedDungeonIndex = math.max(DungeonsPage.SelectedDungeonIndex - 1, minDungeonIndex)
+		
+		DungeonsPage:UpdateDisplay()
+	end, 16)
+	view.NextDungeonButton = UI:CreateButton(view, "Next", 60, 30, "TOPRIGHT", "TOPRIGHT", -10, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 12, function()
+		local maxDungeonIndex = #DungeonsPage.Dungeons
+		DungeonsPage.SelectedDungeonIndex = math.min(DungeonsPage.SelectedDungeonIndex + 1, maxDungeonIndex)
+		
+		DungeonsPage:UpdateDisplay()
+	end, 16)
+	
+	UI:CreateText(view, "Attunement", "TOP", "TOP", -220, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	view.DungeonAttunementCompletionLabel = UI:CreateText(view, "", "TOP", "TOP", -220, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:ApplyMultiLineTooltipToWidget(view.DungeonAttunementCompletionLabel, "ANCHOR_RIGHT", function()
+		return DungeonsPage:CreateDungeonAttunementCompletionTooltip(DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex])
+	end)
+	
+	UI:CreateText(view, "Prequesting", "TOP", "TOP", -110, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	view.DungeonPrequestCompletionLabel = UI:CreateText(view, "", "TOP", "TOP", -110, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:ApplyMultiLineTooltipToWidget(view.DungeonPrequestCompletionLabel, "ANCHOR_RIGHT", function()
+		return DungeonsPage:CreateDungeonPreQuestCompletionTooltip(DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex])
+	end)
+	
+	UI:CreateText(view, "To Bring", "TOP", "TOP", -10, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	view.DungeonQuestsToBringLabel = UI:CreateText(view, "", "TOP", "TOP", -10, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:ApplyMultiLineTooltipToWidget(view.DungeonQuestsToBringLabel, "ANCHOR_RIGHT", function()
+		return DungeonsPage:CreateDungeonQuestsToBringTooltip(DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex])
+	end)
+	
+	UI:CreateText(view, "Completion", "TOP", "TOP", 90, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 28, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	view.DungeonQuestCompletionLabel = UI:CreateText(view, "", "TOP", "TOP", 90, UIConfig.DUNGEONS_PAGE_DUNGEON_NAME_OFFSET_Y - 45, UIConfig.GLOBAL_DATA_TEXT_COLOR, 13)
+	UI:ApplyMultiLineTooltipToWidget(view.DungeonQuestCompletionLabel, "ANCHOR_RIGHT", function()
+		return DungeonsPage:CreateDungeonQuestCompletionTooltip(DungeonsPage.Dungeons[DungeonsPage.SelectedDungeonIndex])
+	end)
+	
+	local dungeonHeaderBackground = view:CreateTexture(nil, "BACKGROUND")
+	dungeonHeaderBackground:SetSize(UIConfig.MAIN_FRAME_CONTENT_WIDTH - 10, 70)
+	dungeonHeaderBackground:SetPoint("TOPLEFT", view, "TOPLEFT", UIConfig.NOTES_PAGE_CONDENSED_BACKGROUND_OFFSET_X, UIConfig.NOTES_PAGE_CONDENSED_BACKGROUND_OFFSET_Y)
+	local r, g, b, a = Utils:GetColorsFromHex(0x171717)
+	dungeonHeaderBackground:SetColorTexture(r, g, b, a)
 	
 	return view
 end

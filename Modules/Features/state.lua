@@ -12,12 +12,23 @@ local State = Frogtome.Features.State
 -- State Management --
 ----------------------
 
+State.IsFullyLoaded = false
+
+function State:IsCharacterFullyLoaded()
+	return State.IsFullyLoaded
+end
+
 function State:Initialize()
     QuestLog:InitializeQuestLog()
     Session:InitializeSession()
 end
 
 function State:Update(event, arg1, arg2, arg3)
+	local fullyLoaded = event == "PLAYER_ENTERING_WORLD"
+	if fullyLoaded then
+		State.IsFullyLoaded = true
+	end
+	
     QuestLog:UpdateQuestLog()
 	
 	local questTurnedIn = event == "QUEST_TURNED_IN"

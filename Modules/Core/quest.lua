@@ -122,7 +122,10 @@ Context:SetDependencies(
 	{ Context.RETAIL_ID, Context.BCC_ID, Context.FOREVER_ID }, 
 	{ "IsQuestCompletedForCharacter" }
 )
-function Quest:HasCompletedQuest(questId, includeLinked)
+function Quest:HasCompletedQuest(questId, includeLinked, test)
+	if test then
+		print(API.GetCharacterLevel())
+	end
 	if not Context:CheckDependencies(Quest.CONTEXT_MODULE, "HasCompletedQuest") then
 		return false
 	end

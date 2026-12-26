@@ -1725,7 +1725,7 @@ ZoneData.Zones = {
 	},
 	{
 		["Territory"] = "Contested",
-		["Name"] = "Un'Goro Cater",
+		["Name"] = "Un'Goro Crater",
 		["IsCity"] = false,
 		["MinLevel"] = 48, -- TODO: Verify
 		["MaxLevel"] = 55, -- TODO: Verify

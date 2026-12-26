@@ -124,6 +124,60 @@ end
 -- Page Construction --
 -----------------------
 
+function SettingsPage:CreateSettingsSectionWidgets(tableFrame, tableParams, sectionStringKey, rowIndex, y)
+	UI:SetTableRowParameters(tableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE)
+	UI:CreateTableText(tableParams, tableFrame, Strings:Get(sectionStringKey), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
+	UI:SetTableRowParameters(tableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_COLUMN_HEADER_FONT_SIZE)
+	UI:CreateTableText(tableParams, tableFrame, Strings:Get("SETTINGS_PAGE_ACCOUNT_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, rowIndex)
+	UI:CreateTableText(tableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARACTER_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, rowIndex)
+	
+	y = y - UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_START_SPACING
+	rowIndex = rowIndex + 1
+	
+	return rowIndex, y
+end
+
+function SettingsPage:CreateSettingWidgets(view, tableFrame, tableParams, setting, settingStringKey, rowIndex, y)
+	UI:SetTableRowParameters(tableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
+	view.SettingFields[setting] = {}
+	view.SettingFields[setting].Label = UI:CreateTableText(tableParams, tableFrame, Strings:Get(settingStringKey), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
+	
+	if not (setting == Settings.CHAR_SPECIFIC_SETTINGS) then
+		view.SettingFields[setting].Account = UI:CreateTableCheckbox(tableParams, tableFrame, false, function(value)
+			Settings:SetAccountValue(setting, value)
+		end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
+	end
+	
+	view.SettingFields[setting].ReloadIndicator = UI:CreateTableText(tableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
+	
+	if Settings.CharSettingFlags[setting] then
+		view.SettingFields[setting].Character = UI:CreateTableCheckbox(tableParams, tableFrame, false, function(value)
+			Settings:SetCharacterValue(setting, value)
+		end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
+	end
+	
+	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
+	rowIndex = rowIndex + 1
+	
+	return rowIndex, y
+end
+
+function SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, tableParams, setting, settingStringKey, rowIndex, y)
+	local newRowIndex, newY = SettingsPage:CreateSettingWidgets(view, tableFrame, tableParams, setting, settingStringKey, rowIndex, y)
+	
+	newY = newY + UIConfig.SETTINGS_PAGE_LINE_SPACING - UIConfig.SETTINGS_PAGE_LINE_GROUP_SPACING
+	
+	return newRowIndex, newY
+end
+
+function SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, tableParams, setting, settingStringKey, rowIndex, y)
+	local newRowIndex, newY = SettingsPage:CreateSettingWidgets(view, tableFrame, tableParams, setting, settingStringKey, rowIndex, y)
+	
+	newY = newY + UIConfig.SETTINGS_PAGE_LINE_SPACING - UIConfig.SETTINGS_PAGE_SECTION_END_SPACING
+	
+	return newRowIndex, newY
+end
+
 function SettingsPage:BuildExpandedFrameView(page)
 	local view = UI:CreateExpandedView(page)
 	local widget
@@ -157,319 +211,79 @@ function SettingsPage:BuildExpandedFrameView(page)
 	
 	-- General Settings
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_GENERAL_SECTION"), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_COLUMN_HEADER_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_ACCOUNT_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, rowIndex)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARACTER_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, rowIndex)
-	y = y - UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_START_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingsSectionWidgets(tableFrame, settingsTableParams, "SETTINGS_PAGE_GENERAL_SECTION", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_WELCOME_MESSAGE] = {}
-	view.SettingFields[Settings.SHOW_WELCOME_MESSAGE].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_GENERAL_WELCOME_MESSAGE"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_WELCOME_MESSAGE].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_WELCOME_MESSAGE, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_WELCOME_MESSAGE].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.SHOW_WELCOME_MESSAGE, "SETTINGS_PAGE_GENERAL_WELCOME_MESSAGE", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, settingsTableParams, Settings.SHOW_FUN_FACTS, "SETTINGS_PAGE_GENERAL_FUN_FACTS", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_FUN_FACTS] = {}
-	view.SettingFields[Settings.SHOW_FUN_FACTS].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_GENERAL_FUN_FACTS"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_FUN_FACTS].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_FUN_FACTS, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_FUN_FACTS].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_GROUP_SPACING
-	rowIndex = rowIndex + 1
-	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.TRUNCATE_MONEY] = {}
-	view.SettingFields[Settings.TRUNCATE_MONEY].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_GENERAL_TRUNCATE_MONEY"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.TRUNCATE_MONEY].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.TRUNCATE_MONEY, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.TRUNCATE_MONEY].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_END_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.TRUNCATE_MONEY, "SETTINGS_PAGE_GENERAL_TRUNCATE_MONEY", rowIndex, y)
 	
 	-- Character-Specific Settings
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHAR_SPECIFIC_SECTION"), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_COLUMN_HEADER_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_ACCOUNT_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, rowIndex)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARACTER_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, rowIndex)
-	y = y - UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_START_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingsSectionWidgets(tableFrame, settingsTableParams, "SETTINGS_PAGE_CHAR_SPECIFIC_SECTION", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.CHAR_SPECIFIC_SETTINGS] = {}
-	view.SettingFields[Settings.CHAR_SPECIFIC_SETTINGS].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHAR_SPECIFIC_ENABLE"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.CHAR_SPECIFIC_SETTINGS].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.CHAR_SPECIFIC_SETTINGS].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.CHAR_SPECIFIC_SETTINGS, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_END_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.CHAR_SPECIFIC_SETTINGS, "SETTINGS_PAGE_CHAR_SPECIFIC_ENABLE", rowIndex, y)
 	
 	-- Interface Settings
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_INTERFACE_SECTION"), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_COLUMN_HEADER_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_ACCOUNT_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, rowIndex)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARACTER_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, rowIndex)
-	y = y - UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_START_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingsSectionWidgets(tableFrame, settingsTableParams, "SETTINGS_PAGE_INTERFACE_SECTION", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_ON_LOAD] = {}
-	view.SettingFields[Settings.SHOW_ON_LOAD].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_INTERFACE_SHOW_ON_LOAD"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_ON_LOAD].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_ON_LOAD, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_ON_LOAD].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.SHOW_ON_LOAD].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.SHOW_ON_LOAD, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.SHOW_ON_LOAD, "SETTINGS_PAGE_INTERFACE_SHOW_ON_LOAD", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.HIDE_ON_ESCAPE, "SETTINGS_PAGE_INTERFACE_HIDE_ON_ESCAPE", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, settingsTableParams, Settings.SHOW_MINIMAP_ICON, "SETTINGS_PAGE_INTERFACE_MINIMAP_ICON", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.HIDE_ON_ESCAPE] = {}
-	view.SettingFields[Settings.HIDE_ON_ESCAPE].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_INTERFACE_HIDE_ON_ESCAPE"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.HIDE_ON_ESCAPE].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.HIDE_ON_ESCAPE, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.HIDE_ON_ESCAPE].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.HIDE_ON_ESCAPE].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.HIDE_ON_ESCAPE, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
-	rowIndex = rowIndex + 1
-	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_MINIMAP_ICON] = {}
-	view.SettingFields[Settings.SHOW_MINIMAP_ICON].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_INTERFACE_MINIMAP_ICON"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_MINIMAP_ICON].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_MINIMAP_ICON, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_MINIMAP_ICON].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.SHOW_MINIMAP_ICON].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.SHOW_MINIMAP_ICON, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_GROUP_SPACING
-	rowIndex = rowIndex + 1
-	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_CONDENSED_VIEW] = {}
-	view.SettingFields[Settings.SHOW_CONDENSED_VIEW].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_INTERFACE_CONDENSED_VIEW"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_CONDENSED_VIEW].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_CONDENSED_VIEW, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_CONDENSED_VIEW].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.SHOW_CONDENSED_VIEW].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.SHOW_CONDENSED_VIEW, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_END_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.SHOW_CONDENSED_VIEW, "SETTINGS_PAGE_INTERFACE_CONDENSED_VIEW", rowIndex, y)
 	
 	-- Characters Page
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARPAGE_SECTION"), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_COLUMN_HEADER_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_ACCOUNT_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, rowIndex)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARACTER_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, rowIndex)
-	y = y - UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_START_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingsSectionWidgets(tableFrame, settingsTableParams, "SETTINGS_PAGE_CHARPAGE_SECTION", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_CHARACTERS_PAGE] = {}
-	view.SettingFields[Settings.SHOW_CHARACTERS_PAGE].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARPAGE_ENABLED"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_CHARACTERS_PAGE].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_CHARACTERS_PAGE, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_CHARACTERS_PAGE].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.SHOW_CHARACTERS_PAGE].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.SHOW_CHARACTERS_PAGE, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_GROUP_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, settingsTableParams, Settings.SHOW_CHARACTERS_PAGE, "SETTINGS_PAGE_CHARPAGE_ENABLED", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY] = {}
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARPAGE_SAME_REALM_ONLY"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
-	rowIndex = rowIndex + 1
-	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_FACTION_COLORS_BY_ALLEGIANCE] = {}
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_FACTION_COLORS_BY_ALLEGIANCE].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARPAGE_RELATIVE_FACTION_COLORS"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_FACTION_COLORS_BY_ALLEGIANCE].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.CHARACTERS_PAGE_SHOW_FACTION_COLORS_BY_ALLEGIANCE, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.CHARACTERS_PAGE_SHOW_FACTION_COLORS_BY_ALLEGIANCE].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_END_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.CHARACTERS_PAGE_SHOW_SAME_REALM_CHARACTERS_ONLY, "SETTINGS_PAGE_CHARPAGE_SAME_REALM_ONLY", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.CHARACTERS_PAGE_SHOW_FACTION_COLORS_BY_ALLEGIANCE, "SETTINGS_PAGE_CHARPAGE_RELATIVE_FACTION_COLORS", rowIndex, y)
 	
 	-- Farming Page
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_FARMPAGE_SECTION"), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_COLUMN_HEADER_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_ACCOUNT_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, rowIndex)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARACTER_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, rowIndex)
-	y = y - UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_START_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingsSectionWidgets(tableFrame, settingsTableParams, "SETTINGS_PAGE_FARMPAGE_SECTION", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_FARMING_PAGE] = {}
-	view.SettingFields[Settings.SHOW_FARMING_PAGE].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_FARMPAGE_ENABLED"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_FARMING_PAGE].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_FARMING_PAGE, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_FARMING_PAGE].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.SHOW_FARMING_PAGE].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.SHOW_FARMING_PAGE, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_GROUP_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, settingsTableParams, Settings.SHOW_FARMING_PAGE, "SETTINGS_PAGE_FARMPAGE_ENABLED", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY] = {}
-	view.SettingFields[Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_FARMPAGE_TRACKED_QUESTS_ONLY"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_END_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.FARMING_PAGE_TRACKED_QUESTS_ONLY, "SETTINGS_PAGE_FARMPAGE_TRACKED_QUESTS_ONLY", rowIndex, y)
 	
-	-- Questing Page
+	-- Zones Page
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_QUESTPAGE_SECTION"), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_COLUMN_HEADER_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_ACCOUNT_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, rowIndex)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARACTER_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, rowIndex)
-	y = y - UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_START_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingsSectionWidgets(tableFrame, settingsTableParams, "SETTINGS_PAGE_ZONEPAGE_SECTION", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_QUESTING_PAGE] = {}
-	view.SettingFields[Settings.SHOW_QUESTING_PAGE].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_QUESTPAGE_ENABLED"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_QUESTING_PAGE].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_QUESTING_PAGE, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_QUESTING_PAGE].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.SHOW_QUESTING_PAGE].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.SHOW_QUESTING_PAGE, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_GROUP_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.SHOW_ZONES_PAGE, "SETTINGS_PAGE_ZONEPAGE_ENABLED", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES] = {}
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_QUESTPAGE_HIDE_COMPLETED_ZONES"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.QUESTING_PAGE_HIDE_COMPLETED_ZONES, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
-	rowIndex = rowIndex + 1
+	-- Dungeons Page
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.QUESTING_PAGE_ZONE_QUEST_COUNT] = {}
-	view.SettingFields[Settings.QUESTING_PAGE_ZONE_QUEST_COUNT].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_QUESTPAGE_ZONE_QUEST_COUNT"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.QUESTING_PAGE_ZONE_QUEST_COUNT].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.QUESTING_PAGE_ZONE_QUEST_COUNT, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.QUESTING_PAGE_ZONE_QUEST_COUNT].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_GROUP_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingsSectionWidgets(tableFrame, settingsTableParams, "SETTINGS_PAGE_DUNGEONPAGE_SECTION", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS] = {}
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_QUESTPAGE_HIDE_COMPLETED_DUNGEONS"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.QUESTING_PAGE_HIDE_COMPLETED_DUNGEONS, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, settingsTableParams, Settings.SHOW_DUNGEONS_PAGE, "SETTINGS_PAGE_DUNGEONPAGE_ENABLED", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_PRE_QUEST_COUNT] = {}
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_PRE_QUEST_COUNT].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_QUESTPAGE_DUNGEON_PRE_QUEST_COUNT"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_PRE_QUEST_COUNT].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.QUESTING_PAGE_DUNGEON_PRE_QUEST_COUNT, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_PRE_QUEST_COUNT].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_LOW_DUNGEONS, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_LOW_DUNGEONS", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_HIGH_DUNGEONS, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_HIGH_DUNGEONS", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_COMPLETED_DUNGEONS, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_COMPLETED_DUNGEONS", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS, "SETTINGS_PAGE_DUNGEONPAGE_ALWAYS_SHOW_ATTUNEMENT_DUNGEONS", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_QUEST_TO_BRING_COUNT] = {}
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_QUEST_TO_BRING_COUNT].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_QUESTPAGE_DUNGEON_QUEST_TO_BRING_COUNT"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_QUEST_TO_BRING_COUNT].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.QUESTING_PAGE_DUNGEON_QUEST_TO_BRING_COUNT, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_QUEST_TO_BRING_COUNT].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_LINE_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_ATTUNEMENT_COUNT, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_ATTUNEMENT_COUNT", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_PRE_QUEST_COUNT, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_PRE_QUEST_COUNT", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_QUEST_TO_BRING_COUNT, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_QUEST_TO_BRING_COUNT", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_QUEST_COMPLETION_COUNT, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_QUEST_COMPLETION_COUNT", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT] = {}
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_QUESTPAGE_DUNGEON_QUEST_COUNT"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.QUESTING_PAGE_DUNGEON_QUEST_COUNT].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_END_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_COMPLETED_ATTUNEMENT_STEPS, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_COMPLETED_ATTUNEMENT_STEPS", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgets(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_COMPLETED_QUESTS, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_COMPLETED_QUESTS", rowIndex, y)
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtGroupEnd(view, tableFrame, settingsTableParams, Settings.DUNGEONS_PAGE_SHOW_COMPLETED_PRE_QUESTS, "SETTINGS_PAGE_DUNGEONPAGE_SHOW_COMPLETED_PRE_QUESTS", rowIndex, y)
 	
 	-- Notes Page
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_NOTESPAGE_SECTION"), UIConfig.GLOBAL_SECTION_TEXT_COLOR, 1, rowIndex)
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_COLUMN_HEADER_FONT_SIZE)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_ACCOUNT_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 3, rowIndex)
-	UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_CHARACTER_HEADER"), UIConfig.GLOBAL_COLUMN_HEADER_COLOR, 5, rowIndex)
-	y = y - UIConfig.SETTINGS_PAGE_SECTION_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_START_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingsSectionWidgets(tableFrame, settingsTableParams, "SETTINGS_PAGE_NOTESPAGE_SECTION", rowIndex, y)
 	
-	UI:SetTableRowParameters(settingsTableParams, rowIndex, y, nil, UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE)
-	view.SettingFields[Settings.SHOW_NOTES_PAGE] = {}
-	view.SettingFields[Settings.SHOW_NOTES_PAGE].Label = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_NOTESPAGE_ENABLED"), UIConfig.GLOBAL_LABEL_TEXT_COLOR, 2, rowIndex)
-	view.SettingFields[Settings.SHOW_NOTES_PAGE].Account = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetAccountValue(Settings.SHOW_NOTES_PAGE, value)
-	end, 3, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	view.SettingFields[Settings.SHOW_NOTES_PAGE].ReloadIndicator = UI:CreateTableText(settingsTableParams, tableFrame, Strings:Get("SETTINGS_PAGE_RELOAD_INDICATOR"), UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_COLOR, 4, rowIndex, 0, UIConfig.SETTINGS_PAGE_RELOAD_INDICATOR_OFFSET_Y)
-	view.SettingFields[Settings.SHOW_NOTES_PAGE].Character = UI:CreateTableCheckbox(settingsTableParams, tableFrame, false, function(value)
-		Settings:SetCharacterValue(Settings.SHOW_NOTES_PAGE, value)
-	end, 5, rowIndex, 0, math.ceil(UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE / 2) + 2)
-	y = y - UIConfig.SETTINGS_PAGE_LINE_FONT_SIZE - UIConfig.SETTINGS_PAGE_SECTION_END_SPACING
-	rowIndex = rowIndex + 1
+	rowIndex, y = SettingsPage:CreateSettingWidgetsAtSectionEnd(view, tableFrame, settingsTableParams, Settings.SHOW_NOTES_PAGE, "SETTINGS_PAGE_NOTESPAGE_ENABLED", rowIndex, y)
+	
+	-- Default Settings Button
 	
 	UI:CreateButton(tableFrame, Strings:Get("SETTINGS_PAGE_RESET_SETTINGS_BUTTON"), UIConfig.SETTINGS_PAGE_RESET_SETTINGS_BUTTON_WIDTH, UIConfig.SETTINGS_PAGE_RESET_SETTINGS_BUTTON_HEIGHT, "TOP", "TOP", 0, y, SettingsPage.OnResetToDefaultSettingsButtonClicked)
 	
